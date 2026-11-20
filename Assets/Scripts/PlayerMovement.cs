@@ -5,9 +5,11 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float sprintSpeed = 10f;
 
     private Rigidbody2D rb;
     private InputAction moveAction;
+    private InputAction sprintAction;
     private Vector2 moveInput;
 
     private void Awake()
@@ -21,10 +23,22 @@ public class PlayerMovement : MonoBehaviour
             .With("Left", "<Keyboard>/a")
             .With("Right", "<Keyboard>/d");
         moveAction.AddBinding("<Gamepad>/rightStick");
+
+        sprintAction = new InputAction("Sprint", InputActionType.Button);
+        sprintAction.AddBinding("<Keyboard>/leftShift");
+        sprintAction.AddBinding("<Gamepad>/leftStickPress");
     }
 
-    private void OnEnable() => moveAction.Enable();
-    private void OnDisable() => moveAction.Disable();
+    private void OnEnable()
+    {
+        moveAction.Enable();  
+        sprintAction.Enable();
+    } 
+    private void OnDisable()  
+    {
+        moveAction.Disable();
+        sprintAction.Disable();
+    }
 
     private void Update()
     {
@@ -33,6 +47,6 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = moveInput * moveSpeed;
+        rb.linearVelocity = sprintAction.IsPressed() ?  moveInput * sprintSpeed : moveInput * moveSpeed;
     }
 }
