@@ -1,11 +1,17 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Tilemaps;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float sprintSpeed = 10f;
+    [Header("Road Tiles")]
+    [SerializeField] private Tilemap roadTilemap;
+    [SerializeField] private Tilemap WaterTilemap;
+    [SerializeField] private float roadSpeedMultiplier = 1.5f;
+    [SerializeField] private float waterSpeedMultiplier = 0.5f;
 
     private Rigidbody2D rb;
     private InputAction moveAction;
@@ -31,10 +37,10 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnEnable()
     {
-        moveAction.Enable();  
+        moveAction.Enable();
         sprintAction.Enable();
-    } 
-    private void OnDisable()  
+    }
+    private void OnDisable()
     {
         moveAction.Disable();
         sprintAction.Disable();
@@ -47,6 +53,24 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = sprintAction.IsPressed() ?  moveInput * sprintSpeed : moveInput * moveSpeed;
+        float baseSpeed = sprintAction.IsPressed() ? sprintSpeed : moveSpeed;
+        rb.linearVelocity = moveInput * baseSpeed * GetSurfaceMultiplier();
+    }
+
+    private float GetSurfaceMultiplier()
+    {
+        if (!(roadTilemap == null) && !(WaterTilemap == null))
+        {
+            Vector3Int cell = roadTilemap.WorldToCell(transform.position);
+
+            if (roadTilemap.HasTile(cell)) return roadSpeedMultiplier;
+            else if (WaterTilemap.HasTile(cell)) return waterSpeedMultiplier;
+            else return 1f;
+        }
+        else
+        {
+            return 1f;
+        }
+
     }
 }
