@@ -1,23 +1,23 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class MoodBarUI : MonoBehaviour
+public class MoodBar : MonoBehaviour
 {
     [SerializeField] private MoodSystem moodSystem;
     [SerializeField] private Image fill;
 
     private void OnEnable()
     {
-        UpdateBar(moodSystem.Value01);
-        moodSystem.OnMoodChanged += UpdateBar; 
+        UpdateUI(moodSystem.Value01);
+        moodSystem.OnMoodChanged += UpdateUI; 
     }
 
     private void OnDisable()
     {
-        moodSystem.OnMoodChanged -= UpdateBar; 
+        moodSystem.OnMoodChanged -= UpdateUI; 
     }
 
-    private void UpdateBar(float value01)
+    private void UpdateUI(float value01)
     {
         fill.fillAmount = value01;
     }
