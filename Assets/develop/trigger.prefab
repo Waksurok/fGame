@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5067220659897004029}
   - component: {fileID: 1913599687899554244}
   - component: {fileID: 5915684511219054465}
-  - component: {fileID: 8719896052938890563}
+  - component: {fileID: 3658287510132581074}
   m_Layer: 0
   m_Name: trigger
   m_TagString: Untagged
@@ -141,7 +141,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &8719896052938890563
+--- !u!114 &3658287510132581074
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -150,10 +150,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 4407926988522583062}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f626c2695a9a51844a961c1f76aae19b, type: 3}
+  m_Script: {fileID: 11500000, guid: d84a05f17d26b4643aebf8058a6af19e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::hpsystemtest
-  playerHealth: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::moodsystemtest
+  moodSystem: {fileID: 0}
   amount: 10
 --- !u!1 &6347665903872837580
 GameObject:
