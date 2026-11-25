@@ -17,6 +17,7 @@ public class PlayerMovement : MonoBehaviour
     private InputAction moveAction;
     private InputAction sprintAction;
     private Vector2 moveInput;
+    private bool canMove = true;
 
     private void Awake()
     {
@@ -49,11 +50,14 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         moveInput = Vector2.ClampMagnitude(moveAction.ReadValue<Vector2>(), 1f);
+        if (!canMove && moveAction.enabled) moveAction.Disable();
+        if (canMove && !moveAction.enabled) moveAction.Enable();
     }
 
     private void FixedUpdate()
     {
         float baseSpeed = sprintAction.IsPressed() ? sprintSpeed : moveSpeed;
+
         rb.linearVelocity = moveInput * baseSpeed * GetSurfaceMultiplier();
     }
 
@@ -72,5 +76,13 @@ public class PlayerMovement : MonoBehaviour
             return 1f;
         }
 
+    }
+    public void ChangeMoveAble(bool canMove)
+    {
+        this.canMove = canMove;
+    }
+    public bool GetMoveAble()
+    {
+        return canMove;
     }
 }
