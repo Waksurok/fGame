@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -21,7 +19,7 @@ public class MainMenu : MonoBehaviour
     public void Exit()
     {
         Application.Quit();
-        Debug.Log("ByeBye, leaving from game");
+        Debug.LogError("ByeBye, leaving from game");
         #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
         #endif

@@ -29,7 +29,7 @@ public class PlayerInteract : MonoBehaviour
 
     private void Update()
     {
-        if (current != null && interactAction.WasPressedThisFrame())
+        if (current != null && interactAction.WasPressedThisFrame() && Time.timeScale != 0)
         {
             current.Interact();
         }

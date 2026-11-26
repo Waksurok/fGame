@@ -39,7 +39,7 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
     {
         if (isDialogueOpened)
         {
-            if (interactWithDialogue.WasPressedThisFrame()) 
+            if (interactWithDialogue.WasPressedThisFrame() && Time.timeScale != 0) 
             {
                 dialoguePage.SetActive(false);
                 playerMovement.ChangeMoveAble(true);
