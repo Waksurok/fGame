@@ -15055,7 +15055,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Npc
   dialogueDatas:
-  - {fileID: 11400000, guid: 5722b77a6d2f0964ca03f381f5bd951e, type: 2}
+  - {fileID: 11400000, guid: 1bb1fd92e60c45344996c01a415a6a48, type: 2}
   - {fileID: 11400000, guid: 2efbf7ae5c0b4154caf5a40d34919921, type: 2}
   mood: 60
 --- !u!4 &910327263
@@ -15486,8 +15486,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -5, y: 10}
-  m_SizeDelta: {x: -30, y: 250}
+  m_AnchoredPosition: {x: 0, y: 10}
+  m_SizeDelta: {x: -20, y: 250}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!1 &1342923826
 GameObject:
@@ -15646,6 +15646,7 @@ MonoBehaviour:
   title: {fileID: 782584460}
   text: {fileID: 29489225}
   dialoguePage: {fileID: 1155683179}
+  withPlayer: 1
 --- !u!114 &1343486358
 MonoBehaviour:
   m_ObjectHideFlags: 0

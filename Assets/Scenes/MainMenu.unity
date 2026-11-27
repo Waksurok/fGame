@@ -374,7 +374,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f426eb85c01e7949942b4276516bd55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  playScene: Game1
+  playScene: Intro
 --- !u!1 &743070051
 GameObject:
   m_ObjectHideFlags: 0

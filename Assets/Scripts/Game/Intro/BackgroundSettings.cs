@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,16 +14,16 @@ public class BackgroundSettings : MonoBehaviour
     void Awake()
     {
         image = background.GetComponent<Image>();
-    }
-
-    void Start()
-    {
+        StopAllCoroutines();
         background.SetActive(true);
         StartCoroutine(ChangeTransparency(changeTransparency_From, changeTransparency_To, changeTransparency_Duration));
     }
+
     private IEnumerator ChangeTransparency(float from, float to, float duration)
     {
         Color color = image.color;
+        color.a = from;
+        image.color = color;
         float time = 0f;
         while (time < duration && color.a > 0.7f)
         {

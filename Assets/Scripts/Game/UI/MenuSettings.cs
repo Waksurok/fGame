@@ -12,7 +12,6 @@ public class MenuSettings : MonoBehaviour
 
     void Awake()
     {
-        Debug.Log("MenuSettings: Awake(){...}");
         escButton = new InputAction("ESC", InputActionType.Button);
         escButton.AddBinding("<Keyboard>/q");
         playerMovement = GameObject.FindWithTag("Player").GetComponent<PlayerMovement>();
@@ -50,6 +49,7 @@ public class MenuSettings : MonoBehaviour
     {
         if (Application.CanStreamedLevelBeLoaded(mainMenuScene))
         {
+            Time.timeScale = 1f;
             SceneManager.LoadScene(mainMenuScene);
         }
         else

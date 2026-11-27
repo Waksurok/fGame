@@ -7,6 +7,7 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
     [SerializeField] private TMP_Text title;
     [SerializeField] private TMP_Text text;
     [SerializeField]private GameObject dialoguePage;
+    [SerializeField]private bool withPlayer = true;
     private PlayerMovement playerMovement;
     private InputAction interactWithDialogue;
     private bool isDialogueOpened = false;
@@ -17,7 +18,7 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
     {
         interactWithDialogue = new InputAction("DialogueInteract", InputActionType.Button);
         interactWithDialogue.AddBinding("<Keyboard>/Space");
-        playerMovement = GameObject.FindWithTag("Player").GetComponent<PlayerMovement>();
+        playerMovement = withPlayer? GameObject.FindWithTag("Player").GetComponent<PlayerMovement>(): null;
     }
     void OnEnable()
     {
@@ -42,7 +43,8 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
                 else
                 {
                     dialoguePage.SetActive(false);
-                    playerMovement.ChangeMoveAble(true);
+                    isDialogueOpened = false;
+                    playerMovement?.ChangeMoveAble(true);
                 }
             }
         }
@@ -59,9 +61,10 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
         currentDialogueIndex ++;
         dialoguePage.SetActive(true);
         isDialogueOpened = true;
-        if (playerMovement.GetMoveAble())
-        {
-            playerMovement.ChangeMoveAble(false);
-        }
+        if (playerMovement != null) if (playerMovement.GetMoveAble()) playerMovement.ChangeMoveAble(false);
+    }
+    public bool IsDialogueOpened()
+    {
+        return isDialogueOpened;
     }
 }
