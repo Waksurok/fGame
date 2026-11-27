@@ -10,10 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 003ac431f5ee5264ca7441bce8728fae, type: 3}
-  m_Name: NPC1
+  m_Name: Intro1
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - speaker: Unknown
-    text: Hello, my name is Waksur
-  - speaker: You
     text: Hi
+  - speaker: You
+    text: ...
+  - speaker: Unknown
+    text: 'At first, enter your name '
+  - speaker: You
+    text: ...

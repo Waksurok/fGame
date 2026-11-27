@@ -419,7 +419,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoodSystem
   max: 100
-  current: 18.6
+  current: 10
 --- !u!4 &55741731
 Transform:
   m_ObjectHideFlags: 0
@@ -15057,7 +15057,7 @@ MonoBehaviour:
   dialogueDatas:
   - {fileID: 11400000, guid: 5722b77a6d2f0964ca03f381f5bd951e, type: 2}
   - {fileID: 11400000, guid: 2efbf7ae5c0b4154caf5a40d34919921, type: 2}
-  mood: 10
+  mood: 60
 --- !u!4 &910327263
 Transform:
   m_ObjectHideFlags: 0
