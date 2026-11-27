@@ -10,17 +10,9 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
     private PlayerMovement playerMovement;
     private InputAction interactWithDialogue;
     private bool isDialogueOpened = false;
-    public void OpenDialogue(string title, string text)
-    {
-        this.title.SetText(title);
-        this.text.SetText(text);
-        dialoguePage.SetActive(true);
-        isDialogueOpened = true;
-        if (playerMovement.GetMoveAble())
-            {
-                playerMovement.ChangeMoveAble(false);
-            }
-    }
+    private DialogueData currentDialogue;
+    private int currentDialogueIndex;
+    
     void Awake()
     {
         interactWithDialogue = new InputAction("DialogueInteract", InputActionType.Button);
@@ -41,9 +33,35 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
         {
             if (interactWithDialogue.WasPressedThisFrame() && Time.timeScale != 0) 
             {
-                dialoguePage.SetActive(false);
-                playerMovement.ChangeMoveAble(true);
+                if (currentDialogueIndex <= currentDialogue.lines.Length - 1)
+                {
+                    this.title.SetText(currentDialogue.lines[currentDialogueIndex].speaker);
+                    this.text.SetText(currentDialogue.lines[currentDialogueIndex].text);
+                    currentDialogueIndex ++;
+                }
+                else
+                {
+                    dialoguePage.SetActive(false);
+                    playerMovement.ChangeMoveAble(true);
+                }
             }
+        }
+    }
+    public void SetDialogue(DialogueData dialogue)
+    {
+        currentDialogue = dialogue;
+    }
+    public void OpenDialogue()
+    {
+        currentDialogueIndex = 0;
+        this.title.SetText(currentDialogue.lines[currentDialogueIndex].speaker);
+        this.text.SetText(currentDialogue.lines[currentDialogueIndex].text);
+        currentDialogueIndex ++;
+        dialoguePage.SetActive(true);
+        isDialogueOpened = true;
+        if (playerMovement.GetMoveAble())
+        {
+            playerMovement.ChangeMoveAble(false);
         }
     }
 }

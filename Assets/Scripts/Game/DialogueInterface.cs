@@ -1,4 +1,5 @@
 public interface DialogueInterface
 {
-    void OpenDialogue(string a, string b);
+    void OpenDialogue();
+    void SetDialogue(DialogueData dialogue);
 }

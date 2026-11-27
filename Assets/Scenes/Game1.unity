@@ -15054,8 +15054,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b2f8379c78876647b99f0792335e1e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Npc
-  dialogueText: Hello
-  dialogueTitle: Unknown
+  dialogueDatas:
+  - {fileID: 11400000, guid: 5722b77a6d2f0964ca03f381f5bd951e, type: 2}
+  - {fileID: 11400000, guid: 2efbf7ae5c0b4154caf5a40d34919921, type: 2}
+  mood: 10
 --- !u!4 &910327263
 Transform:
   m_ObjectHideFlags: 0
