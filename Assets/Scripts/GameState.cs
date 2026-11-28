@@ -7,6 +7,8 @@ public class GameState : MonoBehaviour
     public float mood = 100f;
     public string playerName = "UnknownPlayer";
 
+    public float reachDistance = 1.4f; 
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Bootstrap()
     {

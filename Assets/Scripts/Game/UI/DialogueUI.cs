@@ -11,12 +11,13 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
     private PlayerMovement playerMovement;
     private InputAction interactWithDialogue;
     private InputAction interactWithDialogue_Mouse;
-    private bool isDialogueOpened = false;
+    public static bool isDialogueOpened = false; 
     private DialogueData currentDialogue;
     private DialogueLine[] lines => currentDialogue.lines;
     private int currentDialogueIndex;
     private string speaker;
     private string text;
+    private bool skipThisFrame = false;
     
     void Awake()
     {
@@ -33,32 +34,21 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
     }
     void OnDisable()
     {
-        interactWithDialogue.Enable();
-        interactWithDialogue_Mouse.Enable();
+        interactWithDialogue.Disable();
+        interactWithDialogue_Mouse.Disable();
     }
     void Update()
     {
         if (isDialogueOpened)
         {
+            if (skipThisFrame)
+            {
+                skipThisFrame = false;
+                return;
+            }
             if ((interactWithDialogue.WasPressedThisFrame() || interactWithDialogue_Mouse.WasPressedThisFrame()) && Time.timeScale != 0) 
             {
-                
-                if (currentDialogueIndex <= lines.Length - 1)
-                {
-                    speaker = lines[currentDialogueIndex].speaker;
-                    text = lines[currentDialogueIndex].text;
-                    if (speaker == "Player.name") speaker = GameState.Instance.playerName;
-                    text.Replace("Player.name", GameState.Instance.playerName);
-                    this.titleArea.SetText(speaker);
-                    this.textArea.SetText(text);
-                    currentDialogueIndex ++;
-                }
-                else
-                {
-                    dialoguePage.SetActive(false);
-                    isDialogueOpened = false;
-                    playerMovement?.ChangeMoveAble(true);
-                }
+                NextPhrase();
             }
         }
     }
@@ -69,17 +59,37 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
     public void OpenDialogue()
     {
         currentDialogueIndex = 0;
-        speaker = lines[currentDialogueIndex].speaker;
-        text = lines[currentDialogueIndex].text;
-        this.titleArea.SetText(speaker);
-        this.textArea.SetText(text);
-        currentDialogueIndex ++;
         dialoguePage.SetActive(true);
         isDialogueOpened = true;
         if (playerMovement != null) if (playerMovement.GetMoveAble()) playerMovement.ChangeMoveAble(false);
+        skipThisFrame = true;
+        NextPhrase();
     }
     public bool IsDialogueOpened()
     {
         return isDialogueOpened;
+    }
+    private void CloseDialogue()
+    {
+        dialoguePage.SetActive(false);
+        isDialogueOpened = false;
+        playerMovement?.ChangeMoveAble(true);
+    }
+    private void NextPhrase()
+    {
+        if (currentDialogueIndex <= lines.Length - 1)
+        {
+            speaker = lines[currentDialogueIndex].speaker;
+            text = lines[currentDialogueIndex].text;
+            if (speaker == "Player.name") speaker = GameState.Instance.playerName;
+            text = text.Replace("Player.name", GameState.Instance.playerName);
+            this.titleArea.SetText(speaker);
+            this.textArea.SetText(text);
+            currentDialogueIndex ++;
+        }
+        else
+        {
+            CloseDialogue();
+        }
     }
 }
