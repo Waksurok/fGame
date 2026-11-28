@@ -15,5 +15,5 @@ MonoBehaviour:
   lines:
   - speaker: Unknown
     text: Hi
-  - speaker: You
+  - speaker: Player.name
     text: Hello

@@ -15,5 +15,5 @@ MonoBehaviour:
   lines:
   - speaker: Unknown
     text: u angry?
-  - speaker: You
+  - speaker: Player.name
     text: no

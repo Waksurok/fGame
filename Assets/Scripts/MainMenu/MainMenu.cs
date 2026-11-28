@@ -19,7 +19,7 @@ public class MainMenu : MonoBehaviour
     public void Exit()
     {
         Application.Quit();
-        Debug.LogError("ByeBye, leaving from game");
+        Debug.Log("ByeBye, leaving from game");
         #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
         #endif

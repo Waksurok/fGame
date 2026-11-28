@@ -1,3 +1,4 @@
+using System.Xml.Serialization;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -12,8 +13,9 @@ public class EnterName : MonoBehaviour
     private float gameTime = 0;
     private bool isNameEntered = false;
     private string enteredName => enterNameArea.GetComponent<TMP_InputField>().text;
-    
     private DialogueInterface dialogue;
+    private 
+
     void Awake()
     {
         dialogue = gameObject.GetComponent<DialogueInterface>();
@@ -39,11 +41,21 @@ public class EnterName : MonoBehaviour
         if(gameTime >= 6.0f && !dialogue.IsDialogueOpened() && !isNameEntered)
         {
             enterNameArea.SetActive(true);
-            if(enterNameButton.WasPressedThisFrame() && enteredName.Length > 3)
-            {
-                SceneManager.LoadScene("Game1");
-            }
+            NameEntering(false);
         }
 
+    }
+    private void NameEntering(bool a)
+    {
+        if((enterNameButton.WasPressedThisFrame() || a) && enteredName.Length > 3)
+            {
+                GameState.Instance.playerName = enteredName;
+                Debug.Log("GameState.Instance.playerName = " + GameState.Instance.playerName);
+                SceneManager.LoadScene("Game1");
+            }
+    }
+    public void EnterButton()
+    {
+        NameEntering(true);
     }
 }

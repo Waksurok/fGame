@@ -15643,8 +15643,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 445c34d9fe8f67c4d8d0741d54a6bf05, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueUI
-  title: {fileID: 782584460}
-  text: {fileID: 29489225}
+  titleArea: {fileID: 782584460}
+  textArea: {fileID: 29489225}
   dialoguePage: {fileID: 1155683179}
   withPlayer: 1
 --- !u!114 &1343486358
