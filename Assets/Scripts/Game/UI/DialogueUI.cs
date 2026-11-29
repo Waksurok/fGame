@@ -1,11 +1,13 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class DialogueUI : MonoBehaviour, DialogueInterface
 {
     [SerializeField] private TMP_Text titleArea;
     [SerializeField] private TMP_Text textArea;
+    [SerializeField] private Image speakerPicArea;
     [SerializeField]private GameObject dialoguePage;
     [SerializeField]private bool withPlayer = true;
     private PlayerMovement playerMovement;
@@ -14,9 +16,10 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
     public static bool isDialogueOpened = false; 
     private DialogueData currentDialogue;
     private DialogueLine[] lines => currentDialogue.lines;
-    private int currentDialogueIndex;
+    private int currentDialogueIndex = 0;
     private string speaker;
     private string text;
+    private Sprite speakerPic;
     private bool skipThisFrame = false;
     
     void Awake()
@@ -81,10 +84,12 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
         {
             speaker = lines[currentDialogueIndex].speaker;
             text = lines[currentDialogueIndex].text;
+            speakerPic = lines[currentDialogueIndex].speakerPic;
             if (speaker == "Player.name") speaker = GameState.Instance.playerName;
             text = text.Replace("Player.name", GameState.Instance.playerName);
             this.titleArea.SetText(speaker);
             this.textArea.SetText(text);
+            this.speakerPicArea.sprite = speakerPic;
             currentDialogueIndex ++;
         }
         else

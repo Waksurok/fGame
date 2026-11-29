@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 2f82feb47c160b9498232dac1cdbd82d
+guid: 513d6ade2ff7cac48b38aef77ecfae87
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2256948484998397059
-    second: NPC1_0
+      213: -7215970498874868531
+    second: NPC1Pic2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,12 +46,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 256
+  spritePixelsToUnits: 312
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: NPC1_0
+      name: NPC1Pic2_0
       rect:
         serializedVersion: 2
-        x: 27
+        x: 15
         y: 0
-        width: 72
-        height: 121
+        width: 271
+        height: 252
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d73805b8f45bda0e0800000000000000
-      internalID: -2256948484998397059
+      spriteID: dcc7dd82019bbdb90800000000000000
+      internalID: -7215970498874868531
       vertices: []
       indices: 
       edges: []
@@ -140,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      NPC1_0: -2256948484998397059
+      NPC1Pic2_0: -7215970498874868531
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
