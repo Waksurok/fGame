@@ -10,8 +10,8 @@ public class PlayerMovement : MonoBehaviour
     [Header("Road Tiles")]
     [SerializeField] private Tilemap roadTilemap;
     [SerializeField] private Tilemap WaterTilemap;
-    [SerializeField] private float roadSpeedMultiplier = 1.5f;
-    [SerializeField] private float waterSpeedMultiplier = 0.5f;
+    [SerializeField] private float boostSpeedMultiplier = 1.3f;
+    [SerializeField] private float slowSpeedMultiplier = 0.5f;
 
     private Rigidbody2D rb;
     private InputAction moveAction;
@@ -67,8 +67,8 @@ public class PlayerMovement : MonoBehaviour
         {
             Vector3Int cell = roadTilemap.WorldToCell(transform.position);
 
-            if (roadTilemap.HasTile(cell)) return roadSpeedMultiplier;
-            else if (WaterTilemap.HasTile(cell)) return waterSpeedMultiplier;
+            if (roadTilemap.HasTile(cell)) return boostSpeedMultiplier;
+            else if (WaterTilemap.HasTile(cell)) return slowSpeedMultiplier;
             else return 1f;
         }
         else

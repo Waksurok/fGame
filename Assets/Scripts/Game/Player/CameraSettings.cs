@@ -1,11 +1,18 @@
+using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class CameraSettings : MonoBehaviour
 {
     [SerializeField] private float smoothTime = 1;
     [SerializeField] private bool smoothMode = true;
+    [SerializeField] private float zoomMin = 1;
+    [SerializeField] private float zoomMax = 3.5f;
+    [SerializeField] private float zoomSpeed = 0.1f;
     private GameObject player;
     private Vector3 velocity;
+    private float target;
+    private Camera cam;
 
     void Start()
     {
@@ -18,6 +25,7 @@ public class CameraSettings : MonoBehaviour
         {
             player = find;
         }
+        cam = gameObject.GetComponent<Camera>();
     }
 
     void LateUpdate()
@@ -33,5 +41,12 @@ public class CameraSettings : MonoBehaviour
         {
             transform.position = pos;
         }
+        float scroll = Mouse.current.scroll.ReadValue().y;
+        if (scroll != 0) 
+        {
+            target = Math.Clamp(cam.orthographicSize - scroll * zoomSpeed, zoomMin, zoomMax);
+            cam.orthographicSize = Mathf.Lerp(cam.orthographicSize, target, 1f - Mathf.Exp(-zoomSpeed * Time.deltaTime));
+        }
+        
     }
 }
