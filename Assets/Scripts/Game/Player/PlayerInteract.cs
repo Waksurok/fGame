@@ -29,7 +29,7 @@ public class PlayerInteract : MonoBehaviour
 
     private void Update()
     {
-        if (current != null && interactAction.WasPressedThisFrame() && Time.timeScale != 0 && !DialogueUI.isDialogueOpened)
+        if (current != null && interactAction.WasPressedThisFrame() && Time.timeScale != 0 && !DialogueUI.isDialogueOpened && !BackgroundSettings.cantClick)
         {
             current.Interact();
         }

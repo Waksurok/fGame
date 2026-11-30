@@ -18,7 +18,7 @@ public class EnterName : MonoBehaviour
 
     void Awake()
     {
-        dialogue = gameObject.GetComponent<DialogueInterface>();
+        dialogue = gameObject.GetComponentInChildren<DialogueInterface>();
         enterNameButton = new InputAction("EnterName", InputActionType.Button);
         enterNameButton.AddBinding("<Keyboard>/enter");
     }
@@ -50,7 +50,6 @@ public class EnterName : MonoBehaviour
         if((enterNameButton.WasPressedThisFrame() || a) && enteredName.Length > 3)
             {
                 GameState.Instance.playerName = enteredName;
-                Debug.Log("GameState.Instance.playerName = " + GameState.Instance.playerName);
                 SceneManager.LoadScene("Game1");
             }
     }

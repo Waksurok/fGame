@@ -26,7 +26,7 @@ public class MenuSettings : MonoBehaviour
     }
     void Update()
     {
-        if (escButton.WasPressedThisFrame() && playerMovement.GetMoveAble())
+        if (escButton.WasPressedThisFrame() && playerMovement.GetMoveAble() && !BackgroundSettings.cantClick)
         {
             playerMovement.ChangeMoveAble(false);
             Time.timeScale = 0f;

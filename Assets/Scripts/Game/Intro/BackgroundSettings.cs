@@ -9,6 +9,7 @@ public class BackgroundSettings : MonoBehaviour
     [SerializeField] private float changeTransparency_To;
     [SerializeField] private float changeTransparency_Duration;
     [SerializeField] private float nextSpeed;
+    public static bool cantClick = false;
     private Image image;
 
     void Awake()
@@ -17,6 +18,17 @@ public class BackgroundSettings : MonoBehaviour
         StopAllCoroutines();
         background.SetActive(true);
         StartCoroutine(ChangeTransparency(changeTransparency_From, changeTransparency_To, changeTransparency_Duration));
+    }
+    void Update()
+    {
+        if (background.activeSelf && !cantClick)
+        {
+            cantClick = true;
+        }
+        if (!background.activeSelf && cantClick)
+        {
+            cantClick = false;
+        }
     }
 
     private IEnumerator ChangeTransparency(float from, float to, float duration)
