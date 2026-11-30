@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 003ac431f5ee5264ca7441bce8728fae, type: 3}
+  m_Name: Matte1
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  lines:
+  - speaker: "\u041C\u0430\u0442\u0442\u044D"
+    text: "\u042D\u0439, \u0442\u044B \u0447\u0442\u043E \u0437\u0430\u0441\u0442\u044B\u043B, Player.name?"
+    speakerPic: {fileID: -7215970498874868531, guid: 513d6ade2ff7cac48b38aef77ecfae87, type: 3}
+  - speaker: Player.name
+    text: ...
+    speakerPic: {fileID: -5037410521110990040, guid: 990db971e57ab074a910475079e05e4c, type: 3}
+  - speaker: "\u041C\u0430\u0442\u0442\u044D"
+    text: "\u041D\u0443 \u043B\u0430\u0434\u043D\u043E"
+    speakerPic: {fileID: -7215970498874868531, guid: 513d6ade2ff7cac48b38aef77ecfae87, type: 3}
+  - speaker: "\u041C\u0430\u0442\u0442\u044D"
+    text: "\u042F \u0433\u043E\u0432\u043E\u0440\u0438\u043B\u0430 \u043E \u0442\u043E\u043C, \u0447\u0442\u043E \u0442\u0435\u0431\u0435 \u0441\u0442\u043E\u0438\u0442 \u043D\u0430\u0443\u0447\u0438\u0442\u044C\u0441\u044F \u043C\u0430\u0433\u0438\u0438"
+    speakerPic: {fileID: -7215970498874868531, guid: 513d6ade2ff7cac48b38aef77ecfae87, type: 3}
+  - speaker: "\u041C\u0430\u0442\u0442\u044D"
+    text: "\u042D\u0442\u043E \u0436\u0435.."
+    speakerPic: {fileID: -7215970498874868531, guid: 513d6ade2ff7cac48b38aef77ecfae87, type: 3}
+  - speaker: "\u041C\u0430\u0442\u0442\u044D"
+    text: "..\u043F\u0440\u043E\u0449\u0435 \u043F\u0440\u043E\u0441\u0442\u043E\u0433\u043E!"
+    speakerPic: {fileID: -7215970498874868531, guid: 513d6ade2ff7cac48b38aef77ecfae87, type: 3}
