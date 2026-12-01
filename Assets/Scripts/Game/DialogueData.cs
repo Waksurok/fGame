@@ -4,4 +4,6 @@ using UnityEngine;
 public class DialogueData : ScriptableObject
 {
     public DialogueLine[] lines;
+    public DialogueData next;
+    public DialogueChoice[] choices;
 }

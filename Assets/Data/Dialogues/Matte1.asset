@@ -31,3 +31,5 @@ MonoBehaviour:
   - speaker: "\u041C\u0430\u0442\u0442\u044D"
     text: "..\u043F\u0440\u043E\u0449\u0435 \u043F\u0440\u043E\u0441\u0442\u043E\u0433\u043E!"
     speakerPic: {fileID: -7215970498874868531, guid: 513d6ade2ff7cac48b38aef77ecfae87, type: 3}
+  next: {fileID: 0}
+  choices: []

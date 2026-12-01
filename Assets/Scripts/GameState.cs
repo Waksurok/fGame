@@ -3,10 +3,9 @@ using UnityEngine;
 public class GameState : MonoBehaviour
 {
     public static GameState Instance { get; private set; }
-
     public float mood = 100f;
     public string playerName = "UnknownPlayer";
-
+    public int kindness;
     public float reachDistance = 1.4f; 
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]

@@ -1,8 +1,13 @@
 public class Matte : Npc
 {
-    void Awake()
+    protected override DialogueData GetDialogue()
     {
-        base.Awake();
-        dialogue.SetDialogue(dialogueDatas[0]);
+        if(dialogueDatas.Length == 0) return null;
+        if(hasTalked && dialogueDatas.Length > 2)
+        {
+            if(GameState.Instance.kindness > 0) return dialogueDatas[1];
+            else return dialogueDatas[2];
+        }
+        return dialogueDatas[0];
     }
 }

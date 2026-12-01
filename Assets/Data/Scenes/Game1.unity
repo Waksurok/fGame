@@ -3858,6 +3858,21 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8542673137788884557, guid: 50d71d21d210583409329b6c0c1e4f69, type: 3}
   m_PrefabInstance: {fileID: 184389000}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &184389002 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8153196790297051251, guid: 50d71d21d210583409329b6c0c1e4f69, type: 3}
+  m_PrefabInstance: {fileID: 184389000}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &184389003 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6503954781407991750, guid: 50d71d21d210583409329b6c0c1e4f69, type: 3}
+  m_PrefabInstance: {fileID: 184389000}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &184389004 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4523467727879074771, guid: 50d71d21d210583409329b6c0c1e4f69, type: 3}
+  m_PrefabInstance: {fileID: 184389000}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &217422695
 GameObject:
   m_ObjectHideFlags: 0
@@ -23757,6 +23772,10 @@ MonoBehaviour:
   textArea: {fileID: 1188858461}
   speakerPicArea: {fileID: 344921134}
   dialoguePage: {fileID: 887540046}
+  options:
+  - {fileID: 184389004}
+  - {fileID: 184389003}
+  - {fileID: 184389002}
   withPlayer: 1
 --- !u!114 &1343486358
 MonoBehaviour:

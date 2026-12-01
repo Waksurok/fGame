@@ -9,6 +9,7 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
     [SerializeField] private TMP_Text textArea;
     [SerializeField] private Image speakerPicArea;
     [SerializeField]private GameObject dialoguePage;
+    [SerializeField]private GameObject[] options;
     [SerializeField]private bool withPlayer = true;
     private PlayerMovement playerMovement;
     private InputAction interactWithDialogue;
@@ -21,9 +22,11 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
     private string text;
     private Sprite speakerPic;
     private bool skipThisFrame = false;
+    private bool waitingForChoice = false;
     
     void Awake()
     {
+        Debug.Log($"waitingForChoice: {waitingForChoice}");
         interactWithDialogue = new InputAction("DialogueInteract", InputActionType.Button);
         interactWithDialogue.AddBinding("<Keyboard>/Space");
         interactWithDialogue_Mouse = new InputAction("DialogueInteract_Mouse", InputActionType.Button);
@@ -49,7 +52,7 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
                 skipThisFrame = false;
                 return;
             }
-            if ((interactWithDialogue.WasPressedThisFrame() || interactWithDialogue_Mouse.WasPressedThisFrame()) && Time.timeScale != 0) 
+            if ((interactWithDialogue.WasPressedThisFrame() || interactWithDialogue_Mouse.WasPressedThisFrame()) && Time.timeScale != 0 && !waitingForChoice) 
             {
                 NextPhrase();
             }
@@ -61,8 +64,17 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
     }
     public void OpenDialogue()
     {
+        if (currentDialogue == null || lines.Length == 0)
+        {
+            Debug.LogError("currentDialogue have not set or wrong dialogue");
+            return;
+        }
         currentDialogueIndex = 0;
         dialoguePage.SetActive(true);
+        if(options.Length > 0 && options != null)
+        {
+            foreach (var item in options){item.SetActive(false);} 
+        }
         isDialogueOpened = true;
         if (playerMovement != null) if (playerMovement.GetMoveAble()) playerMovement.ChangeMoveAble(false);
         skipThisFrame = true;
@@ -92,9 +104,53 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
             this.speakerPicArea.sprite = speakerPic;
             currentDialogueIndex ++;
         }
+        else if (currentDialogue.choices != null && currentDialogue.choices.Length > 0)
+        {
+            ShowChoices();
+        }
+        else if (currentDialogue.next != null)
+        {
+            currentDialogue = currentDialogue.next;
+            currentDialogueIndex = 0;
+            NextPhrase();
+        }
         else
         {
             CloseDialogue();
         }
+    }
+    private void ShowChoices()
+    {
+        if(currentDialogue.choices.Length > options.Length) {
+            Debug.LogError($"Too many choices, should be not much than {options.Length}");
+            return;
+        }
+        waitingForChoice = true;
+        for(int i = 0; i < currentDialogue.choices.Length; i++)
+        {
+            options[i].GetComponentInChildren<TMP_Text>().text = currentDialogue.choices[i].buttonText;
+            options[i].SetActive(true);
+        }
+        
+    }
+    public void Choose(int a)
+    {
+        for(int i = 0; i < currentDialogue.choices.Length; i++)
+        {
+            options[i].SetActive(false);
+        }
+            waitingForChoice = false;
+            GameState.Instance.kindness += currentDialogue.choices[a].kindnessChange;
+            var nextDialogue = currentDialogue.choices[a].next;
+            if (nextDialogue != null)
+            {
+                currentDialogue = nextDialogue;
+                currentDialogueIndex = 0;
+                NextPhrase();
+            }
+            else
+            {
+                CloseDialogue();
+            }
     }
 }
