@@ -19089,7 +19089,7 @@ GameObject:
   m_Component:
   - component: {fileID: 744080003}
   - component: {fileID: 744080005}
-  - component: {fileID: 744080007}
+  - component: {fileID: 744080006}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -19106,8 +19106,8 @@ Transform:
   m_GameObject: {fileID: 744080002}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.49, z: 0}
-  m_LocalScale: {x: 6, y: 6, z: 1}
+  m_LocalPosition: {x: 0, y: 0.7, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 910327263}
@@ -19161,18 +19161,18 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -6456140934477015225, guid: 9e0f4428f4bdf5c44a344371c5833bde, type: 3}
+  m_Sprite: {fileID: 1706096826966659259, guid: a22d1a21dc0cc2c458f43537369ad5a0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 2, y: 2}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!95 &744080007
+--- !u!95 &744080006
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
@@ -19182,7 +19182,7 @@ Animator:
   m_GameObject: {fileID: 744080002}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 2943c7f51ed2f30468f04a8805e21635, type: 2}
+  m_Controller: {fileID: 9100000, guid: 0bc61b5875a03b444bcf708f2bc45bc3, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -23118,8 +23118,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.006924093, y: 0.19867289}
-  m_Size: {x: 0.4195484, y: 0.9114897}
+  m_Offset: {x: -0.00007754564, y: 0.29436076}
+  m_Size: {x: 0.6109241, y: 1.1028655}
   m_Direction: 0
 --- !u!114 &910327265
 MonoBehaviour:

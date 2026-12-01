@@ -1,91 +1,91 @@
 fileFormatVersion: 2
-guid: cdfcb9c66181d4c4a8ba069e422fa955
+guid: a22d1a21dc0cc2c458f43537369ad5a0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3254665969289848761
-    second: NPC1AnimSheet_0
+      213: 1706096826966659259
+    second: Matte_0
   - first:
-      213: -4775916376433801007
-    second: NPC1AnimSheet_1
+      213: -5881230775693311311
+    second: Matte_1
   - first:
-      213: -7441679512381096009
-    second: NPC1AnimSheet_2
+      213: 5223872498230143032
+    second: Matte_2
   - first:
-      213: -7887082428386427753
-    second: NPC1AnimSheet_3
+      213: 9120596450005416470
+    second: Matte_3
   - first:
-      213: 8790360866042387415
-    second: NPC1AnimSheet_4
+      213: -7638336180291196067
+    second: Matte_4
   - first:
-      213: -4596812882520730371
-    second: NPC1AnimSheet_5
+      213: 2864082747711030193
+    second: Matte_5
   - first:
-      213: -5115928436431833674
-    second: NPC1AnimSheet_6
+      213: 621266602296415757
+    second: Matte_6
   - first:
-      213: -7969486159005963839
-    second: NPC1AnimSheet_7
+      213: 8919581687315059035
+    second: Matte_7
   - first:
-      213: -3159967822058189263
-    second: NPC1AnimSheet_8
+      213: -18522786545418593
+    second: Matte_8
   - first:
-      213: 6930640999002426548
-    second: NPC1AnimSheet_9
+      213: -8558815629594691505
+    second: Matte_9
   - first:
-      213: -8264259949962566224
-    second: NPC1AnimSheet_10
+      213: -922876428760078385
+    second: Matte_10
   - first:
-      213: 3159651804498665494
-    second: NPC1AnimSheet_11
+      213: 2379795300243917463
+    second: Matte_11
   - first:
-      213: 5937780726086652851
-    second: NPC1AnimSheet_12
+      213: 1168347247112841557
+    second: Matte_12
   - first:
-      213: -968837322811890631
-    second: NPC1AnimSheet_13
+      213: -9078037379626800872
+    second: Matte_13
   - first:
-      213: -528107596142616323
-    second: NPC1AnimSheet_14
+      213: 8271086081427125594
+    second: Matte_14
   - first:
-      213: -3973059201200349426
-    second: NPC1AnimSheet_15
+      213: 9128440452693811493
+    second: Matte_15
   - first:
-      213: 7967012374954217380
-    second: NPC1AnimSheet_16
+      213: 1106208609635591327
+    second: Matte_16
   - first:
-      213: 3017769229643791570
-    second: NPC1AnimSheet_17
+      213: 137452456667953908
+    second: Matte_17
   - first:
-      213: 3963053067817630396
-    second: NPC1AnimSheet_18
+      213: -7277214937623216816
+    second: Matte_18
   - first:
-      213: -2558912456833939540
-    second: NPC1AnimSheet_19
+      213: 5504754525050375754
+    second: Matte_19
   - first:
-      213: 3146239316612921156
-    second: NPC1AnimSheet_20
+      213: 379239102139864498
+    second: Matte_20
   - first:
-      213: -4227180515421060737
-    second: NPC1AnimSheet_21
+      213: -2301040173983494244
+    second: Matte_21
   - first:
-      213: -1697811915780885610
-    second: NPC1AnimSheet_22
+      213: -4616234690016767936
+    second: Matte_22
   - first:
-      213: 5304163059751752043
-    second: NPC1AnimSheet_23
+      213: -3956780428554230474
+    second: Matte_23
   - first:
-      213: -9081843540397201829
-    second: NPC1AnimSheet_24
+      213: -5234617199589799433
+    second: Matte_24
   - first:
-      213: -2095123348468791926
-    second: NPC1AnimSheet_25
+      213: 7728322670207158945
+    second: Matte_25
   - first:
-      213: 6979415000538608902
-    second: NPC1AnimSheet_26
+      213: -6897061393166462286
+    second: Matte_26
   - first:
-      213: 488852150681598861
-    second: NPC1AnimSheet_27
+      213: -8511508524101792378
+    second: Matte_27
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -196,117 +196,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: NPC1AnimSheet_0
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 640
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7481ded7b8a15d2d0800000000000000
-      internalID: -3254665969289848761
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: NPC1AnimSheet_1
-      rect:
-        serializedVersion: 2
-        x: 128
-        y: 640
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1d841b90c5988bdb0800000000000000
-      internalID: -4775916376433801007
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: NPC1AnimSheet_2
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 640
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7bff83449e7d9b890800000000000000
-      internalID: -7441679512381096009
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: NPC1AnimSheet_3
-      rect:
-        serializedVersion: 2
-        x: 384
-        y: 640
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 79c3dc5a1547b8290800000000000000
-      internalID: -7887082428386427753
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: NPC1AnimSheet_4
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 640
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7db93f362a2adf970800000000000000
-      internalID: 8790360866042387415
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: NPC1AnimSheet_5
+      name: Matte_0
       rect:
         serializedVersion: 2
         x: 0
@@ -321,14 +211,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: df4996ec907d430c0800000000000000
-      internalID: -4596812882520730371
+      spriteID: bb0d4cb56064da710800000000000000
+      internalID: 1706096826966659259
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_6
+      name: Matte_1
       rect:
         serializedVersion: 2
         x: 128
@@ -343,14 +233,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6b5392241329009b0800000000000000
-      internalID: -5115928436431833674
+      spriteID: 1b284b405cba16ea0800000000000000
+      internalID: -5881230775693311311
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_7
+      name: Matte_2
       rect:
         serializedVersion: 2
         x: 256
@@ -365,14 +255,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1c9ae020092b66190800000000000000
-      internalID: -7969486159005963839
+      spriteID: 838a0f02c5cee7840800000000000000
+      internalID: 5223872498230143032
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_8
+      name: Matte_3
       rect:
         serializedVersion: 2
         x: 384
@@ -387,14 +277,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 13e8e80120a8524d0800000000000000
-      internalID: -3159967822058189263
+      spriteID: 61af246f52ed29e70800000000000000
+      internalID: 9120596450005416470
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_9
+      name: Matte_4
       rect:
         serializedVersion: 2
         x: 512
@@ -409,14 +299,36 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4bc4c4bb4459e2060800000000000000
-      internalID: 6930640999002426548
+      spriteID: d5baab2b6bd2ff590800000000000000
+      internalID: -7638336180291196067
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_10
+      name: Matte_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b304a0a5144fb720800000000000000
+      internalID: 2864082747711030193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matte_6
       rect:
         serializedVersion: 2
         x: 0
@@ -431,14 +343,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0b56ef68c537f4d80800000000000000
-      internalID: -8264259949962566224
+      spriteID: d0611b4eeae2f9800800000000000000
+      internalID: 621266602296415757
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_11
+      name: Matte_7
       rect:
         serializedVersion: 2
         x: 128
@@ -453,14 +365,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 610a01d539659db20800000000000000
-      internalID: 3159651804498665494
+      spriteID: b515e716948b8cb70800000000000000
+      internalID: 8919581687315059035
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_12
+      name: Matte_8
       rect:
         serializedVersion: 2
         x: 256
@@ -475,14 +387,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3b35e845c1c376250800000000000000
-      internalID: 5937780726086652851
+      spriteID: f9eb5bfaf913ebff0800000000000000
+      internalID: -18522786545418593
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_13
+      name: Matte_9
       rect:
         serializedVersion: 2
         x: 384
@@ -497,14 +409,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 93428a8869ffd82f0800000000000000
-      internalID: -968837322811890631
+      spriteID: f4872fb088af83980800000000000000
+      internalID: -8558815629594691505
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_14
+      name: Matte_10
       rect:
         serializedVersion: 2
         x: 512
@@ -519,14 +431,36 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: df0ebb870f8cba8f0800000000000000
-      internalID: -528107596142616323
+      spriteID: fc7ac2417c84133f0800000000000000
+      internalID: -922876428760078385
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_15
+      name: Matte_11
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79ace25873bb60120800000000000000
+      internalID: 2379795300243917463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matte_12
       rect:
         serializedVersion: 2
         x: 0
@@ -541,14 +475,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e0f1bd8e4bbdcd8c0800000000000000
-      internalID: -3973059201200349426
+      spriteID: 559677e81adc63010800000000000000
+      internalID: 1168347247112841557
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_16
+      name: Matte_13
       rect:
         serializedVersion: 2
         x: 128
@@ -563,14 +497,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4af89424b83809e60800000000000000
-      internalID: 7967012374954217380
+      spriteID: 81960a9c915540280800000000000000
+      internalID: -9078037379626800872
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_17
+      name: Matte_14
       rect:
         serializedVersion: 2
         x: 256
@@ -585,14 +519,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2dcb503202541e920800000000000000
-      internalID: 3017769229643791570
+      spriteID: a55342e08fcc8c270800000000000000
+      internalID: 8271086081427125594
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_18
+      name: Matte_15
       rect:
         serializedVersion: 2
         x: 384
@@ -607,14 +541,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cbaba4d94c79ff630800000000000000
-      internalID: 3963053067817630396
+      spriteID: 521ee182a3cbeae70800000000000000
+      internalID: 9128440452693811493
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_19
+      name: Matte_16
       rect:
         serializedVersion: 2
         x: 512
@@ -629,14 +563,36 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ca7471f9daaec7cd0800000000000000
-      internalID: -2558912456833939540
+      spriteID: f94eec89eda0a5f00800000000000000
+      internalID: 1106208609635591327
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_20
+      name: Matte_17
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fab235f74458e100800000000000000
+      internalID: 137452456667953908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matte_18
       rect:
         serializedVersion: 2
         x: 0
@@ -651,14 +607,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 447b41d2dffa9ab20800000000000000
-      internalID: 3146239316612921156
+      spriteID: 05d3dc01293220b90800000000000000
+      internalID: -7277214937623216816
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_21
+      name: Matte_19
       rect:
         serializedVersion: 2
         x: 128
@@ -673,14 +629,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f7100e0c7b90655c0800000000000000
-      internalID: -4227180515421060737
+      spriteID: a4e0a593311d46c40800000000000000
+      internalID: 5504754525050375754
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_22
+      name: Matte_20
       rect:
         serializedVersion: 2
         x: 256
@@ -695,14 +651,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6937478de092078e0800000000000000
-      internalID: -1697811915780885610
+      spriteID: 2b51cff34f3534500800000000000000
+      internalID: 379239102139864498
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_23
+      name: Matte_21
       rect:
         serializedVersion: 2
         x: 384
@@ -717,14 +673,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b61904f333c2c9940800000000000000
-      internalID: 5304163059751752043
+      spriteID: c9f8fc737201110e0800000000000000
+      internalID: -2301040173983494244
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_24
+      name: Matte_22
       rect:
         serializedVersion: 2
         x: 512
@@ -739,14 +695,36 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b56e2fcea6fc6f180800000000000000
-      internalID: -9081843540397201829
+      spriteID: 04017bdd107dfefb0800000000000000
+      internalID: -4616234690016767936
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_25
+      name: Matte_23
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 635aec50a21b619c0800000000000000
+      internalID: -3956780428554230474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matte_24
       rect:
         serializedVersion: 2
         x: 0
@@ -761,14 +739,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a8504ed3a60ace2e0800000000000000
-      internalID: -2095123348468791926
+      spriteID: 7f9cc432467ea57b0800000000000000
+      internalID: -5234617199589799433
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_26
+      name: Matte_25
       rect:
         serializedVersion: 2
         x: 128
@@ -783,14 +761,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 605f227e6fcdbd060800000000000000
-      internalID: 6979415000538608902
+      spriteID: 1aacb4ba584804b60800000000000000
+      internalID: 7728322670207158945
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NPC1AnimSheet_27
+      name: Matte_26
       rect:
         serializedVersion: 2
         x: 256
@@ -805,8 +783,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d8bff05e070c8c600800000000000000
-      internalID: 488852150681598861
+      spriteID: 2b290428437b840a0800000000000000
+      internalID: -6897061393166462286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Matte_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68d043ed71c01e980800000000000000
+      internalID: -8511508524101792378
       vertices: []
       indices: 
       edges: []
@@ -815,7 +815,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 31ab4608fd64d654786e49faa9e79add
+    spriteID: c82117f04d343b64bacd8760a990da09
     internalID: 0
     vertices: []
     indices: 
@@ -827,34 +827,34 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      NPC1AnimSheet_0: -3254665969289848761
-      NPC1AnimSheet_1: -4775916376433801007
-      NPC1AnimSheet_10: -8264259949962566224
-      NPC1AnimSheet_11: 3159651804498665494
-      NPC1AnimSheet_12: 5937780726086652851
-      NPC1AnimSheet_13: -968837322811890631
-      NPC1AnimSheet_14: -528107596142616323
-      NPC1AnimSheet_15: -3973059201200349426
-      NPC1AnimSheet_16: 7967012374954217380
-      NPC1AnimSheet_17: 3017769229643791570
-      NPC1AnimSheet_18: 3963053067817630396
-      NPC1AnimSheet_19: -2558912456833939540
-      NPC1AnimSheet_2: -7441679512381096009
-      NPC1AnimSheet_20: 3146239316612921156
-      NPC1AnimSheet_21: -4227180515421060737
-      NPC1AnimSheet_22: -1697811915780885610
-      NPC1AnimSheet_23: 5304163059751752043
-      NPC1AnimSheet_24: -9081843540397201829
-      NPC1AnimSheet_25: -2095123348468791926
-      NPC1AnimSheet_26: 6979415000538608902
-      NPC1AnimSheet_27: 488852150681598861
-      NPC1AnimSheet_3: -7887082428386427753
-      NPC1AnimSheet_4: 8790360866042387415
-      NPC1AnimSheet_5: -4596812882520730371
-      NPC1AnimSheet_6: -5115928436431833674
-      NPC1AnimSheet_7: -7969486159005963839
-      NPC1AnimSheet_8: -3159967822058189263
-      NPC1AnimSheet_9: 6930640999002426548
+      Matte_0: 1706096826966659259
+      Matte_1: -5881230775693311311
+      Matte_10: -922876428760078385
+      Matte_11: 2379795300243917463
+      Matte_12: 1168347247112841557
+      Matte_13: -9078037379626800872
+      Matte_14: 8271086081427125594
+      Matte_15: 9128440452693811493
+      Matte_16: 1106208609635591327
+      Matte_17: 137452456667953908
+      Matte_18: -7277214937623216816
+      Matte_19: 5504754525050375754
+      Matte_2: 5223872498230143032
+      Matte_20: 379239102139864498
+      Matte_21: -2301040173983494244
+      Matte_22: -4616234690016767936
+      Matte_23: -3956780428554230474
+      Matte_24: -5234617199589799433
+      Matte_25: 7728322670207158945
+      Matte_26: -6897061393166462286
+      Matte_27: -8511508524101792378
+      Matte_3: 9120596450005416470
+      Matte_4: -7638336180291196067
+      Matte_5: 2864082747711030193
+      Matte_6: 621266602296415757
+      Matte_7: 8919581687315059035
+      Matte_8: -18522786545418593
+      Matte_9: -8558815629594691505
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
