@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using System;
 
 public class DialogueUI : MonoBehaviour, DialogueInterface
 {
@@ -10,8 +11,6 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
     [SerializeField] private Image speakerPicArea;
     [SerializeField]private GameObject dialoguePage;
     [SerializeField]private GameObject[] options;
-    [SerializeField]private bool withPlayer = true;
-    private PlayerMovement playerMovement;
     private InputAction interactWithDialogue;
     private InputAction interactWithDialogue_Mouse;
     public static bool isDialogueOpened = false; 
@@ -23,6 +22,7 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
     private Sprite speakerPic;
     private bool skipThisFrame = false;
     private bool waitingForChoice = false;
+    private Action onClosed;
     
     void Awake()
     {
@@ -31,7 +31,7 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
         interactWithDialogue.AddBinding("<Keyboard>/Space");
         interactWithDialogue_Mouse = new InputAction("DialogueInteract_Mouse", InputActionType.Button);
         interactWithDialogue_Mouse.AddBinding("<Mouse>/leftButton");
-        playerMovement = withPlayer? GameObject.FindWithTag("Player").GetComponent<PlayerMovement>(): null;
+        isDialogueOpened = false;
     }
     void OnEnable()
     {
@@ -62,12 +62,12 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
     {
         currentDialogue = dialogue;
     }
-    public void OpenDialogue()
+    public bool OpenDialogue()
     {
         if (currentDialogue == null || lines.Length == 0)
         {
             Debug.LogError("currentDialogue have not set or wrong dialogue");
-            return;
+            return false;
         }
         currentDialogueIndex = 0;
         dialoguePage.SetActive(true);
@@ -76,9 +76,15 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
             foreach (var item in options){item.SetActive(false);} 
         }
         isDialogueOpened = true;
-        if (playerMovement != null) if (playerMovement.GetMoveAble()) playerMovement.ChangeMoveAble(false);
+        if (PlayerMovement.canMove) PlayerMovement.canMove = false;
         skipThisFrame = true;
         NextPhrase();
+        return true;
+    }
+    public void Open(DialogueData data, Action onClosed = null)
+    {
+        SetDialogue(data);
+        if (OpenDialogue()) this.onClosed = onClosed;
     }
     public bool IsDialogueOpened()
     {
@@ -88,7 +94,11 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
     {
         dialoguePage.SetActive(false);
         isDialogueOpened = false;
-        playerMovement?.ChangeMoveAble(true);
+        PlayerMovement.canMove = true;
+
+        var callback = onClosed;
+        onClosed = null;
+        callback?.Invoke();
     }
     private void NextPhrase()
     {
@@ -141,6 +151,10 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
         }
             waitingForChoice = false;
             GameState.Instance.kindness += currentDialogue.choices[a].kindnessChange;
+            if (currentDialogue.choices[a].mattesTutorial)
+            {
+                GameState.Instance.mattesTutorial = true;
+            }
             var nextDialogue = currentDialogue.choices[a].next;
             if (nextDialogue != null)
             {

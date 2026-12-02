@@ -35,8 +35,7 @@ public class EnterName : MonoBehaviour
         gameTime += Time.deltaTime;
         if(gameTime >= 5.0f && gameTime <= 5.5f && !dialogue.IsDialogueOpened())
         {
-            dialogue.SetDialogue(dialogueDatas[0]);
-            dialogue.OpenDialogue();
+            dialogue.Open(dialogueDatas[0], null);
         }
         if(gameTime >= 6.0f && !dialogue.IsDialogueOpened() && !isNameEntered)
         {

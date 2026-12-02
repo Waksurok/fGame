@@ -6,6 +6,7 @@ public class GameState : MonoBehaviour
     public float mood = 100f;
     public string playerName = "UnknownPlayer";
     public int kindness;
+    public bool mattesTutorial = false;
     public float reachDistance = 1.4f; 
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]

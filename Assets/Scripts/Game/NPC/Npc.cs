@@ -26,8 +26,8 @@ public class Npc :  Interactable
     {
         var data = GetDialogue();
         if (data == null) return;
-        dialogue.SetDialogue(data);
-        dialogue.OpenDialogue();
+        dialogue.Open(data, OnDialogueFinished);
         hasTalked = true;
     }
+    protected virtual void OnDialogueFinished(){}
 }

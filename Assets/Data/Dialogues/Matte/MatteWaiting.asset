@@ -10,8 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 003ac431f5ee5264ca7441bce8728fae, type: 3}
-  m_Name: Matte5
+  m_Name: MatteWaiting
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
-  lines: []
+  lines:
+  - speaker: "\u041C\u0430\u0442\u0442\u044D"
+    text: "\u0427\u0442\u043E \u0431\u0443\u0434\u0435\u043C \u0434\u0435\u043B\u0430\u0442\u044C?"
+    speakerPic: {fileID: 0}
   next: {fileID: 0}
-  choices: []
+  choices:
+  - buttonText: "\u041D\u0438\u0447\u0435\u0433\u043E"
+    next: {fileID: 0}
+    kindnessChange: 0
+  - buttonText: "\u041D\u0438\u0447\u0435\u0433\u043E"
+    next: {fileID: 0}
+    kindnessChange: 0

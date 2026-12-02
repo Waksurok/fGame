@@ -17,7 +17,7 @@ public class PlayerMovement : MonoBehaviour
     private InputAction moveAction;
     private InputAction sprintAction;
     private Vector2 moveInput;
-    private bool canMove = true;
+    public static bool canMove = true;
 
     private void Awake()
     {
@@ -34,6 +34,7 @@ public class PlayerMovement : MonoBehaviour
         sprintAction = new InputAction("Sprint", InputActionType.Button);
         sprintAction.AddBinding("<Keyboard>/leftShift");
         sprintAction.AddBinding("<Gamepad>/leftStickPress");
+        canMove = true;
     }
 
     private void OnEnable()
@@ -76,13 +77,5 @@ public class PlayerMovement : MonoBehaviour
             return 1f;
         }
 
-    }
-    public void ChangeMoveAble(bool canMove)
-    {
-        this.canMove = canMove;
-    }
-    public bool GetMoveAble()
-    {
-        return canMove;
     }
 }

@@ -1420,11 +1420,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f18e5ff4dff5d2e468a80881993fc22a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundSettings
-  background: {fileID: 184972004}
-  changeTransparency_From: 1
-  changeTransparency_To: 0
-  changeTransparency_Duration: 10
-  nextSpeed: 10
+  image: {fileID: 184972006}
+  duration: 0.5
 --- !u!114 &1669193240
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1460,7 +1457,6 @@ MonoBehaviour:
   - {fileID: 1366007387}
   - {fileID: 386688524}
   - {fileID: 1720577388}
-  withPlayer: 0
 --- !u!1 &1720577388 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8153196790297051251, guid: 50d71d21d210583409329b6c0c1e4f69, type: 3}

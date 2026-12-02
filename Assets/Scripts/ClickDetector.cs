@@ -9,7 +9,7 @@ public class ClickDetector : MonoBehaviour
 
     void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame && !DialogueUI.isDialogueOpened && !BackgroundSettings.cantClick)
+        if (Mouse.current.leftButton.wasPressedThisFrame && !DialogueUI.isDialogueOpened)
         {
             Vector2 screenPos = Mouse.current.position.ReadValue();
             Vector2 worldPos = cam.ScreenToWorldPoint(screenPos);

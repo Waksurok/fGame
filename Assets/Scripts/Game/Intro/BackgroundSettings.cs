@@ -1,60 +1,51 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class BackgroundSettings : MonoBehaviour
 {
-    [SerializeField] private GameObject background;
-    [SerializeField] private float changeTransparency_From;
-    [SerializeField] private float changeTransparency_To;
-    [SerializeField] private float changeTransparency_Duration;
-    [SerializeField] private float nextSpeed;
-    public static bool cantClick = false;
-    private Image image;
+    [SerializeField] private Image image;
+    [SerializeField] private float duration = 0.5f;
+    private bool isRunning;
 
-    void Awake()
+    void Start()
     {
-        image = background.GetComponent<Image>();
-        StopAllCoroutines();
-        background.SetActive(true);
-        StartCoroutine(ChangeTransparency(changeTransparency_From, changeTransparency_To, changeTransparency_Duration));
+        StartCoroutine(Fade(1, 0, duration));
     }
-    void Update()
+    public void RunTransition(Action whileBlack)
     {
-        if (background.activeSelf && !cantClick)
-        {
-            cantClick = true;
-        }
-        if (!background.activeSelf && cantClick)
-        {
-            cantClick = false;
-        }
+        if (isRunning) return;
+        StartCoroutine(TransitionRoutine(whileBlack));
     }
 
-    private IEnumerator ChangeTransparency(float from, float to, float duration)
+    private IEnumerator TransitionRoutine(Action whileBlack)
+    {
+        isRunning = true;
+        PlayerMovement.canMove = false;
+
+        yield return Fade(0f, 1f, duration-1.5f);
+        whileBlack?.Invoke();      
+        yield return Fade(1f, 0f, duration);
+
+        PlayerMovement.canMove = true;
+        isRunning = false;
+    }
+
+    private IEnumerator Fade(float from, float to, float duration)
     {
         Color color = image.color;
         color.a = from;
         image.color = color;
         float time = 0f;
-        while (time < duration && color.a > 0.7f)
+        while (time < duration)
         {
             time += Time.deltaTime;
             color.a = Mathf.Lerp(from, to, time / duration);
             image.color = color;
             yield return null;
         }
-        time = 0f;
-        float forNext = color.a;
-        while (time < duration && color.a > 0.1f)
-        {
-            time += Time.deltaTime;
-            color.a = Mathf.Lerp(forNext, to, time / duration * nextSpeed);
-            image.color = color;
-            yield return null;
-        }
         color.a = to;
         image.color = color;
-        background.SetActive(false);
     }
 }

@@ -8,13 +8,11 @@ public class MenuSettings : MonoBehaviour
     [SerializeField] private GameObject menuPage;
 
     private InputAction escButton;
-    private PlayerMovement playerMovement;
 
     void Awake()
     {
         escButton = new InputAction("ESC", InputActionType.Button);
         escButton.AddBinding("<Keyboard>/q");
-        playerMovement = GameObject.FindWithTag("Player").GetComponent<PlayerMovement>();
     }
     void OnEnable()
     {
@@ -26,9 +24,9 @@ public class MenuSettings : MonoBehaviour
     }
     void Update()
     {
-        if (escButton.WasPressedThisFrame() && playerMovement.GetMoveAble() && !BackgroundSettings.cantClick)
+        if (escButton.WasPressedThisFrame() && PlayerMovement.canMove)
         {
-            playerMovement.ChangeMoveAble(false);
+            PlayerMovement.canMove = false;
             Time.timeScale = 0f;
             menuPage.SetActive(true);
         }
@@ -38,7 +36,7 @@ public class MenuSettings : MonoBehaviour
     {
         menuPage.SetActive(false);
         Time.timeScale = 1f;
-        playerMovement.ChangeMoveAble(true);
+        PlayerMovement.canMove = true;
     }
     public void Settings()
     {

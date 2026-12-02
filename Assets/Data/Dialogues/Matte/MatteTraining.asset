@@ -10,8 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 003ac431f5ee5264ca7441bce8728fae, type: 3}
-  m_Name: Matte6
+  m_Name: MatteTraining
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
-  lines: []
+  lines:
+  - speaker: "\u041C\u0430\u0442\u0442\u044D"
+    text: "\u041F\u043E\u0442\u0440\u0435\u043D\u0438\u0440\u0443\u0435\u043C\u0441\u044F \u0442\u0443\u0442"
+    speakerPic: {fileID: 0}
   next: {fileID: 0}
   choices: []
