@@ -7,5 +7,5 @@ public class EnemyData : ScriptableObject
     public float maxhp = 100;
     public float damage;
     public Sprite sprite;
-    public bool canBeSpared;
+    public bool canBeMercied;
 }

@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-public enum BattleResult {Win, Lose, Spared}
+public enum BattleResult {Win, Lose, Mercy}
 
 public class BattleManager : MonoBehaviour
 {
@@ -14,19 +14,30 @@ public class BattleManager : MonoBehaviour
     private GameObject player;
 
     private InputAction atack;
+    private InputAction mercy;
 
     void Awake()
     {
         player = GameObject.FindWithTag("Player");
         atack = new InputAction("PlayerAtack", InputActionType.Button);
         atack.AddBinding("<Keyboard>/f");
+
+        mercy = new InputAction("MercyOpponent", InputActionType.Button);
+        mercy.AddBinding("<Keyboard>/g");
     }
 
     void Update()
     {
-        if(state == BattleState.PlayerTurn && atack.WasPressedThisFrame())
+        if(state == BattleState.PlayerTurn)
         {
-            PlayerAttack();
+            if (atack.WasPressedThisFrame())
+            {
+                PlayerAttack();
+            }
+            if (mercy.WasPressedThisFrame())
+            {
+                Finish(BattleResult.Mercy);
+            }
         }   
     }
 
@@ -38,6 +49,7 @@ public class BattleManager : MonoBehaviour
         currentEnemyHP = currentEnemyData.maxhp;
         onBattleFinished = onFinished;
         atack.Enable();
+        if (currentEnemyData.canBeMercied){mercy.Enable();}
         if(UnityEngine.Random.Range(0, 2) == 1) state = BattleState.PlayerTurn;
         else
         {
@@ -50,6 +62,7 @@ public class BattleManager : MonoBehaviour
         state = BattleState.None;
         PlayerMovement.canMove = true;   
         atack.Disable();
+        if(mercy.enabled) mercy.Disable();
         var callback = onBattleFinished;
         onBattleFinished = null;
         callback?.Invoke(result);
