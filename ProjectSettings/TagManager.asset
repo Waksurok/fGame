@@ -10,6 +10,7 @@ TagManager:
   - Background
   - DialogueTitle
   - DialogueText
+  - GameManager
   layers:
   - Default
   - TransparentFX

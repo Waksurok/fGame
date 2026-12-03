@@ -5,29 +5,24 @@ public class MoodSystem : MonoBehaviour
     public event System.Action<float> OnMoodChanged;
 
     [SerializeField] private float max = 100f;
-    [SerializeField] private float changed = 70;
-    private float current = 70f;
+    [SerializeField] private float current = 100;
 
     public float Value01 => current / max;
 
     void Awake()
     {
-        GameState.Instance.mood = changed;
+        current = max;
     }
     void Update()
     {
-        if (changed != current)
+        if (GameState.Instance.mood != current)
         {
-            changed = Mathf.Clamp(changed, 0f, max);
-            current = changed;
             GameState.Instance.mood = current;
-            OnMoodChanged?.Invoke(Value01);
         }
     }
     public void Change(float amount)
     {
-        changed = Mathf.Clamp(changed + amount, 0f, max);
-        GameState.Instance.mood = changed;
+        current = Mathf.Clamp(current + amount, 0f, max);
         OnMoodChanged?.Invoke(Value01);
     }
 }

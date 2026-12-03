@@ -3,20 +3,26 @@ using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
 {
-    public event System.Action<float> OnHealthChanged;
+    public event Action<float> OnHealthChanged;
 
-    [SerializeField] private float maxHealth = 100;
+    [SerializeField] private float max = 100;
     [SerializeField] private float current = 100;
-    public float Value01 => current/maxHealth;
+    public float Value01 => current/max;
     void Awake()
     {
-        
-        current = maxHealth;
+        current = max;
+    }
+    void Update()
+    {
+        if (GameState.Instance.hp != current)
+        {
+            GameState.Instance.hp = current;
+        }
     }
 
     public void Change(float amount)
     {
-        current = Math.Clamp(current + amount, 0f, maxHealth);
+        current = Math.Clamp(current + amount, 0f, max);
         OnHealthChanged?.Invoke(Value01);
     }
 }
