@@ -6,24 +6,22 @@ public class PlayerHealth : MonoBehaviour
     public event Action<float> OnHealthChanged;
 
     [SerializeField] private float max = 100;
-    [SerializeField] private float current = 100;
-    public float Value01 => current/max;
+    [SerializeField] private float startHp;
+    public float Value01 => GameState.Instance.hp/max;
     void Awake()
     {
-        current = max;
-    }
-    void Update()
-    {
-        if (GameState.Instance.hp != current)
-        {
-            GameState.Instance.hp = current;
-        }
+        GameState.Instance.hp = Math.Clamp(startHp, 0f, max);;
     }
 
     public void Change(float amount)
     {
-        current = Math.Clamp(current + amount, 0f, max);
-        GameState.Instance.hp = current;
+       
+        GameState.Instance.hp = Math.Clamp(GameState.Instance.hp + amount, 0f, max);
+        OnHealthChanged?.Invoke(Value01);
+    }
+    public void FullHP()
+    {
+        GameState.Instance.hp = max;
         OnHealthChanged?.Invoke(Value01);
     }
 }

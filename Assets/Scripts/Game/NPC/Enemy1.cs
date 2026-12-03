@@ -2,8 +2,8 @@ using UnityEngine;
 public class Enemy1 : Interactable
 {
     [SerializeField] private EnemyData enemyData;
-    [SerializeField] private int mercyKindness = 1;
-    [SerializeField] private int killKindness = -1;
+    [SerializeField] private int mercyChangeKindness = 1;
+    [SerializeField] private int killChangeKindness = -1;
     private BattleManager battleManager;
     private BattleManager battle
     {
@@ -28,7 +28,7 @@ public class Enemy1 : Interactable
         switch (result)
         {
             case BattleResult.Win:   
-                GameState.Instance.kindness += killKindness;
+                GameState.Instance.kindness += killChangeKindness;
                 Destroy(gameObject); 
                 Debug.Log("Enemy died");
                 break;
@@ -36,7 +36,7 @@ public class Enemy1 : Interactable
                 Debug.Log("You died"); 
                 break;
             case BattleResult.Mercy: 
-                GameState.Instance.kindness += mercyKindness;
+                GameState.Instance.kindness += mercyChangeKindness;
                 Debug.Log("Opponent have been mercied"); 
                 break;
         }

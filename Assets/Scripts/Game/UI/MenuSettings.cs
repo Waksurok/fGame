@@ -12,7 +12,7 @@ public class MenuSettings : MonoBehaviour
     void Awake()
     {
         escButton = new InputAction("ESC", InputActionType.Button);
-        escButton.AddBinding("<Keyboard>/q");
+        escButton.AddBinding("<Keyboard>/escape");
     }
     void OnEnable()
     {
@@ -48,6 +48,7 @@ public class MenuSettings : MonoBehaviour
         if (Application.CanStreamedLevelBeLoaded(mainMenuScene))
         {
             Time.timeScale = 1f;
+            PlayerMovement.canMove = true;
             SceneManager.LoadScene(mainMenuScene);
         }
         else

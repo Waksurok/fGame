@@ -1,44 +1,42 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 public enum BattleResult {Win, Lose, Mercy}
 
 public class BattleManager : MonoBehaviour
 {
+    public event Action<Sprite, string, float> OnOpen; 
+    public event Action OnFinish; 
+    public event Action<float> OnEnemyAtacked;
+    public event Action CanMercy;
+    public event Action<bool> OnPlayerDied;
     private enum BattleState {None, PlayerTurn, EnemyTurn}
     private BattleState state;
     private Action<BattleResult> onBattleFinished;
     private EnemyData currentEnemyData;
     private float currentEnemyHP;
     private GameObject player;
-
-    private InputAction atack;
-    private InputAction mercy;
+    private bool canMercy = false;
 
     void Awake()
     {
         player = GameObject.FindWithTag("Player");
-        atack = new InputAction("PlayerAtack", InputActionType.Button);
-        atack.AddBinding("<Keyboard>/f");
-
-        mercy = new InputAction("MercyOpponent", InputActionType.Button);
-        mercy.AddBinding("<Keyboard>/g");
+        state = BattleState.None;
     }
 
-    void Update()
+    public void PlayerAttackButton()
     {
         if(state == BattleState.PlayerTurn)
         {
-            if (atack.WasPressedThisFrame())
-            {
-                PlayerAttack();
-            }
-            if (mercy.WasPressedThisFrame())
-            {
-                Finish(BattleResult.Mercy);
-            }
-        }   
+            PlayerAttack();
+        }
+    }
+    public void PlayerMercyButton()
+    {
+        if(state == BattleState.PlayerTurn && canMercy)
+        {
+            Finish(BattleResult.Mercy);
+        }
     }
 
     public void Open(EnemyData enemyData, Action<BattleResult> onFinished = null)
@@ -47,9 +45,8 @@ public class BattleManager : MonoBehaviour
         PlayerMovement.canMove = false;
         currentEnemyData = enemyData;
         currentEnemyHP = currentEnemyData.maxhp;
+        OnOpen?.Invoke(currentEnemyData.sprite, currentEnemyData.enemyName, currentEnemyHP/currentEnemyData.maxhp);
         onBattleFinished = onFinished;
-        atack.Enable();
-        if (currentEnemyData.canBeMercied){mercy.Enable();}
         if(UnityEngine.Random.Range(0, 2) == 1) state = BattleState.PlayerTurn;
         else
         {
@@ -59,13 +56,13 @@ public class BattleManager : MonoBehaviour
     }
     private void Finish(BattleResult result)
     {
+        OnFinish?.Invoke();
         state = BattleState.None;
         PlayerMovement.canMove = true;   
-        atack.Disable();
-        if(mercy.enabled) mercy.Disable();
         var callback = onBattleFinished;
         onBattleFinished = null;
         callback?.Invoke(result);
+        canMercy = false;
     }
     
     private void ChangeHp(float amount)
@@ -75,7 +72,13 @@ public class BattleManager : MonoBehaviour
     void PlayerAttack()
     {
         ChangeHp(-GameState.Instance.playerDamage);
+        if(currentEnemyHP < currentEnemyData.maxhp / 2 && !canMercy && currentEnemyData.canBeMercied)
+        {
+            canMercy = true;
+            CanMercy?.Invoke();
+        }
         Debug.Log($"enemyData HP: {currentEnemyHP}");
+        OnEnemyAtacked?.Invoke(currentEnemyHP/currentEnemyData.maxhp);
 
         if (currentEnemyHP <= 0) { Finish(BattleResult.Win); return; }
 
@@ -91,7 +94,12 @@ public class BattleManager : MonoBehaviour
         player.GetComponent<PlayerHealth>().Change(-currentEnemyData.damage);
         Debug.Log($"player HP: {GameState.Instance.hp}");
 
-        if (GameState.Instance.hp <= 0) { Finish(BattleResult.Lose); yield break; }
+        if (GameState.Instance.hp <= 0) 
+        { 
+            Finish(BattleResult.Lose); 
+            OnPlayerDied?.Invoke(true);
+            yield break; 
+        }
 
         state = BattleState.PlayerTurn;
     }

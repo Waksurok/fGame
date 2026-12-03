@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f8bbd8b64bdd17c44b32b0692825a82b, type: 3}
-  m_Name: Test
+  m_Name: Test1
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  enemyName: Test
-  hp: -160
+  enemyName: TestEnemy1
+  maxhp: 100
   damage: 10
-  sprite: {fileID: 0}
-  canBeSpared: 0
+  sprite: {fileID: -7215970498874868531, guid: 513d6ade2ff7cac48b38aef77ecfae87, type: 3}
+  canBeMercied: 1
