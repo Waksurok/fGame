@@ -23,6 +23,7 @@ public class PlayerHealth : MonoBehaviour
     public void Change(float amount)
     {
         current = Math.Clamp(current + amount, 0f, max);
+        GameState.Instance.hp = current;
         OnHealthChanged?.Invoke(Value01);
     }
 }

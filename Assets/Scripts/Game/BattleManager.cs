@@ -75,10 +75,10 @@ public class BattleManager : MonoBehaviour
     {
         yield return new WaitForSeconds(1f);
 
-        if (GameState.Instance.hp <= 0) { Finish(BattleResult.Lose); yield break; }
-
         player.GetComponent<PlayerHealth>().Change(-currentEnemyData.damage);
         Debug.Log($"player HP: {GameState.Instance.hp}");
+
+        if (GameState.Instance.hp <= 0) { Finish(BattleResult.Lose); yield break; }
 
         state = BattleState.PlayerTurn;
     }
