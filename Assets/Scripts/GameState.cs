@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public enum Choosed{None, No,  Yes};
@@ -11,6 +13,14 @@ public class GameState : MonoBehaviour
     public Choosed choosedState;
     public float reachDistance = 1.4f; 
     public float playerDamage = 10;
+    public string[] savedFlags;
+    [SerializeField] public Dictionary<string, bool> gameFlags = new Dictionary<string, bool>()
+    {
+        {"test", false},
+        {"TrainingDollKilled", false},
+        {"BattleWithTrainingDoll", false},
+        {"DiedByTrainingDoll", false}
+    };
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Bootstrap()
@@ -28,5 +38,16 @@ public class GameState : MonoBehaviour
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
+    }
+    public bool GetFlag(string flag) => gameFlags.TryGetValue(flag, out bool v) && v;
+
+    public void SetFlag(string flag, bool value) => gameFlags[flag] = value;
+    public void ResetFlags()
+    {
+        foreach (var key in new List<string>(gameFlags.Keys))
+        {
+            if (savedFlags.Contains(key)) continue;
+            gameFlags[key] = false;
+        }
     }
 }

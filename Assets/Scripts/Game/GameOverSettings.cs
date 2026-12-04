@@ -28,9 +28,9 @@ public class GameOverSettings : MonoBehaviour
     }
     public void Respawn()
     {
-        GameOverPage(false);
         player.transform.position = new Vector2(0, 0);
         player.GetComponent<PlayerHealth>().FullHP();
         Debug.Log("You have been respawned");
+        GameOverPage(false);
     }
 }

@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
-public enum BattleResult {Win, Lose, Mercy}
+public enum BattleResult {None, Win, Lose, Mercy}
 
 public class BattleManager : MonoBehaviour
 {

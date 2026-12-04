@@ -12,9 +12,13 @@ public class Matte : Npc
             case MatteState.FirstMeet:
                 return FindDialogueByName("MatteFirstMeet");
             case MatteState.TrainingTutorial:
-                if (GameState.Instance.kindness != 0)
+                if (GameState.Instance.GetFlag("BattleWithTrainingDoll"))
                 {
-                    return GameState.Instance.kindness >= 3 ? FindDialogueByName("TrainingDollMercied") : GameState.Instance.kindness <= -3 ? FindDialogueByName("TrainingDollDied") : null;
+                    if (GameState.Instance.GetFlag("DiedByTrainingDoll"))
+                        {
+                            return FindDialogueByName("DiedByTrainingDoll");
+                        }
+                    else return FindDialogueByName(GameState.Instance.GetFlag(Flags.TrainingDollKilled) ? "TrainingDollDied": "TrainingDollMercied");
                 }
                 return FindDialogueByName("MatteTrainingArea");
             case MatteState.Waiting:
@@ -37,5 +41,6 @@ public class Matte : Npc
             state = MatteState.Waiting;
             GameState.Instance.choosedState = Choosed.None;
         }
+        GameState.Instance.SetFlag("DiedByTrainingDoll", false);
     }
     }
