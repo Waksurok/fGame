@@ -26,7 +26,6 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
     
     void Awake()
     {
-        Debug.Log($"waitingForChoice: {waitingForChoice}");
         interactWithDialogue = new InputAction("DialogueInteract", InputActionType.Button);
         interactWithDialogue.AddBinding("<Keyboard>/Space");
         interactWithDialogue_Mouse = new InputAction("DialogueInteract_Mouse", InputActionType.Button);
@@ -151,10 +150,8 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
         }
             waitingForChoice = false;
             GameState.Instance.kindness += currentDialogue.choices[a].kindnessChange;
-            if (currentDialogue.choices[a].mattesTutorial)
-            {
-                GameState.Instance.mattesTutorial = true;
-            }
+            if (currentDialogue.choices[a].state == Choosed.Yes)GameState.Instance.choosedState = Choosed.Yes;
+            if (currentDialogue.choices[a].state == Choosed.No)GameState.Instance.choosedState = Choosed.No;
             var nextDialogue = currentDialogue.choices[a].next;
             if (nextDialogue != null)
             {

@@ -1,5 +1,6 @@
 using UnityEngine;
 
+public enum Choosed{None, No,  Yes};
 public class GameState : MonoBehaviour
 {
     public static GameState Instance { get; private set; }
@@ -7,7 +8,7 @@ public class GameState : MonoBehaviour
     public float hp = 100f;
     public string playerName = "UnknownPlayer";
     public int kindness;
-    public bool mattesTutorial = false;
+    public Choosed choosedState;
     public float reachDistance = 1.4f; 
     public float playerDamage = 10;
 

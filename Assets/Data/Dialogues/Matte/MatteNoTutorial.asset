@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 003ac431f5ee5264ca7441bce8728fae, type: 3}
   m_Name: MatteNoTutorial
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  dialogueName: MatteNoTutorial
   lines:
   - speaker: "\u041C\u0430\u0442\u0442\u044D"
     text: "\u041D\u0443 \u043B\u0430\u0434\u043D\u043E"

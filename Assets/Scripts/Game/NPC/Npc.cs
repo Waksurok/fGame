@@ -3,6 +3,7 @@ using UnityEngine;
 public class Npc :  Interactable
 {
     [SerializeField] protected DialogueData[] dialogueDatas;
+    protected bool hasTalked = false;
     private DialogueInterface dialogueUI;
     protected DialogueInterface dialogue
     {
@@ -13,7 +14,6 @@ public class Npc :  Interactable
             return dialogueUI;
         }
     }
-    protected bool hasTalked = false;
 
     protected virtual DialogueData GetDialogue()
     {
@@ -30,4 +30,16 @@ public class Npc :  Interactable
         hasTalked = true;
     }
     protected virtual void OnDialogueFinished(){}
+    protected virtual DialogueData FindDialogueByName(string dialogueName)
+    {
+        foreach (var item in dialogueDatas)
+        {
+            if (item.dialogueName == dialogueName)
+            {
+                return item;
+            }
+        }
+        Debug.LogWarning($"dialogue with name {dialogueName} have not found");
+        return null;
+    }
 }

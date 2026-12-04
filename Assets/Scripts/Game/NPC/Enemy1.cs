@@ -2,28 +2,19 @@ using UnityEngine;
 public class Enemy1 : Interactable
 {
     [SerializeField] private EnemyData enemyData;
-    [SerializeField] private int mercyChangeKindness = 1;
-    [SerializeField] private int killChangeKindness = -1;
-    private BattleManager battleManager;
-    private BattleManager battle
-    {
-        get
-        {
-            if (battleManager == null) battleManager = GameObject.FindWithTag("GameManager").GetComponent<BattleManager>();
-            return battleManager;
-        }
-    }
+    [SerializeField] protected int mercyChangeKindness = 1;
+    [SerializeField] protected int killChangeKindness = -1;
 
     protected override void OnInteract()
     {
-        if (battle == null)
+        if (Consts.battleManager == null)
         {
             Debug.LogError($"{gameObject.name}: battleManager have not found");
             return;
         }
-        battle.Open(enemyData, OnBattleFinished);
+        Consts.battleManager.Open(enemyData, OnBattleFinished);
     }
-    protected void OnBattleFinished(BattleResult result)
+    protected virtual void OnBattleFinished(BattleResult result)
     {
         switch (result)
         {
