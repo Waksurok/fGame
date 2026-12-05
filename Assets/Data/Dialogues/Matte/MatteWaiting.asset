@@ -15,15 +15,19 @@ MonoBehaviour:
   dialogueName: MatteWaiting
   lines:
   - speaker: "\u041C\u0430\u0442\u0442\u044D"
-    text: "\u0427\u0442\u043E \u0431\u0443\u0434\u0435\u043C \u0434\u0435\u043B\u0430\u0442\u044C?"
+    text: ...
     speakerPic: {fileID: 0}
   next: {fileID: 0}
   choices:
+  - buttonText: "\u042F \u043F\u0435\u0440\u0435\u0434\u0443\u043C\u0430\u043B"
+    next: {fileID: 11400000, guid: a4d20ed6302a0de4895885feff987e6c, type: 2}
+    kindnessChange: 0
+    state: 2
+  - buttonText: "\"\u041F\u043E\u043C\u043E\u0447\u044C\""
+    next: {fileID: 11400000, guid: 13de79487d237ff4990c8d164a340494, type: 2}
+    kindnessChange: 0
+    state: 1
   - buttonText: "\u041D\u0438\u0447\u0435\u0433\u043E"
     next: {fileID: 0}
     kindnessChange: 0
-    mattesTutorial: 0
-  - buttonText: "\u041D\u0438\u0447\u0435\u0433\u043E"
-    next: {fileID: 0}
-    kindnessChange: 0
-    mattesTutorial: 0
+    state: 0

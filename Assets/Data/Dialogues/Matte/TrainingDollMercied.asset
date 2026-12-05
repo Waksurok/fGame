@@ -27,6 +27,6 @@ MonoBehaviour:
     kindnessChange: 0
     state: 2
   - buttonText: "\u041D\u0435\u0442"
-    next: {fileID: 0}
+    next: {fileID: 11400000, guid: 3299101ba6e75d045815008200fe5e5c, type: 2}
     kindnessChange: 0
     state: 1

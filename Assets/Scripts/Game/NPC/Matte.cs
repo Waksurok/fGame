@@ -3,7 +3,8 @@ using UnityEngine;
 public class Matte : Npc
 {
     [SerializeField] private Transform targetPoint1;
-    private enum MatteState {FirstMeet, None, Waiting, TrainingTutorial}
+    [SerializeField] private Transform targetPoint2;
+    private enum MatteState {FirstMeet, Waiting, TrainingTutorial, ObjectTutorial}
     private MatteState state = MatteState.FirstMeet;
     protected override DialogueData GetDialogue()
     {
@@ -23,6 +24,8 @@ public class Matte : Npc
                 return FindDialogueByName("MatteTrainingArea");
             case MatteState.Waiting:
                 return FindDialogueByName("MatteWaiting");
+            case MatteState.ObjectTutorial:
+                return FindDialogueByName("FindMyThings");
         }
         return null;
     }
@@ -37,10 +40,20 @@ public class Matte : Npc
                 else if (choice == Choice.No) state = MatteState.Waiting;
                 break;
             case MatteState.Waiting:
+                if (choice == Choice.Yes) StartTraining();
+                else if (choice == Choice.No) 
+                {
+                    state = MatteState.ObjectTutorial;
+                    StartFindingMattesThings();
+                }
                 break;
             case MatteState.TrainingTutorial:
                 if (choice == Choice.Yes){}
-                else if (choice == Choice.No){}
+                else if (choice == Choice.No)
+                {
+                    state = MatteState.ObjectTutorial;
+                    StartFindingMattesThings();
+                }
                 break;
         }
         GameState.Instance.SetFlag(Flags.DiedByTrainingDoll, false);
@@ -54,4 +67,11 @@ public class Matte : Npc
             state = MatteState.TrainingTutorial;
         });
     }
+    private void StartFindingMattesThings()
+    {
+        Consts.backgroundSettings.RunTransition(() =>
+        {
+            transform.position = targetPoint2.transform.position;
+        });
     }
+}
