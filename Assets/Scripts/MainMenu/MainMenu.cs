@@ -12,7 +12,7 @@ public class MainMenu : MonoBehaviour
         {
             GameState.Instance.ResetFlags();
             GameState.Instance.kindness = 0;
-            GameState.Instance.choosedState = Choosed.None;
+            GameState.Instance.chosenState = Choice.None;
             SceneManager.LoadScene(playScene);
         }
         else

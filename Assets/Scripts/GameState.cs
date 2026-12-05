@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public enum Choosed{None, No,  Yes};
+public enum Choice{None, No,  Yes};
 public class GameState : MonoBehaviour
 {
     public static GameState Instance { get; private set; }
@@ -10,9 +10,9 @@ public class GameState : MonoBehaviour
     public float hp;
     public string playerName = "UnknownPlayer";
     public int kindness;
-    public Choosed choosedState;
+    public Choice chosenState;
     public float reachDistance = 1.4f; 
-    public float playerDamage = 10;
+    public float playerDamage = 111;
     public string[] savedFlags;
     [SerializeField] public Dictionary<string, bool> gameFlags = new Dictionary<string, bool>()
     {

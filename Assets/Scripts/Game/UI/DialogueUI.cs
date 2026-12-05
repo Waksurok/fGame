@@ -150,8 +150,8 @@ public class DialogueUI : MonoBehaviour, DialogueInterface
         }
             waitingForChoice = false;
             GameState.Instance.kindness += currentDialogue.choices[a].kindnessChange;
-            if (currentDialogue.choices[a].state == Choosed.Yes)GameState.Instance.choosedState = Choosed.Yes;
-            if (currentDialogue.choices[a].state == Choosed.No)GameState.Instance.choosedState = Choosed.No;
+            if (currentDialogue.choices[a].state == Choice.Yes)GameState.Instance.chosenState = Choice.Yes;
+            if (currentDialogue.choices[a].state == Choice.No)GameState.Instance.chosenState = Choice.No;
             var nextDialogue = currentDialogue.choices[a].next;
             if (nextDialogue != null)
             {

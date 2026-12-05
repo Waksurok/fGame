@@ -18194,7 +18194,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoodSystem
   max: 100
-  current: 0
+  startMood: 51.4
 --- !u!1 &620783184
 GameObject:
   m_ObjectHideFlags: 0

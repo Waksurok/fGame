@@ -28,19 +28,30 @@ public class Matte : Npc
     }
     protected override void OnDialogueFinished()
     {
-        if (GameState.Instance.choosedState == Choosed.Yes)
+        var choice = GameState.Instance.chosenState;
+        GameState.Instance.chosenState = Choice.None;
+        switch (state)
         {
-            Consts.backgroundSettings.RunTransition(() => {
-                    gameObject.transform.position = targetPoint1.transform.position;
-                    state = MatteState.TrainingTutorial;
-                });
-            GameState.Instance.choosedState = Choosed.None;
+            case MatteState.FirstMeet:
+                if (choice == Choice.Yes) StartTraining();
+                else if (choice == Choice.No) state = MatteState.Waiting;
+                break;
+            case MatteState.Waiting:
+                break;
+            case MatteState.TrainingTutorial:
+                if (choice == Choice.Yes){}
+                else if (choice == Choice.No){}
+                break;
         }
-        if (GameState.Instance.choosedState == Choosed.No)
+        GameState.Instance.SetFlag(Flags.DiedByTrainingDoll, false);
+    }
+
+    private void StartTraining()
+    {
+        Consts.backgroundSettings.RunTransition(() =>
         {
-            state = MatteState.Waiting;
-            GameState.Instance.choosedState = Choosed.None;
-        }
-        GameState.Instance.SetFlag("DiedByTrainingDoll", false);
+            transform.position = targetPoint1.position;
+            state = MatteState.TrainingTutorial;
+        });
     }
     }
