@@ -6,8 +6,8 @@ public enum Choosed{None, No,  Yes};
 public class GameState : MonoBehaviour
 {
     public static GameState Instance { get; private set; }
-    public float mood = 100f;
-    public float hp = 100f;
+    public float mood;
+    public float hp;
     public string playerName = "UnknownPlayer";
     public int kindness;
     public Choosed choosedState;

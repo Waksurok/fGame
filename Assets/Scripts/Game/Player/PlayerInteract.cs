@@ -1,10 +1,11 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerInteract : MonoBehaviour
 {
     private InputAction interactAction;
-    private Interactable current;
+    private List<Interactable> current = new List<Interactable>();
 
     private void Awake()
     {
@@ -18,20 +19,29 @@ public class PlayerInteract : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         Interactable interactable = other.GetComponentInParent<Interactable>();
-        if (interactable != null) current = interactable;
+        if (interactable != null && !current.Contains(interactable)) current.Add(interactable);
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
         Interactable interactable = other.GetComponentInParent<Interactable>();
-        if (interactable != null && interactable == current) current = null;
+        if (interactable != null && current.Contains(interactable)) current.Remove(interactable);
     }
 
     private void Update()
     {
-        if (current != null && interactAction.WasPressedThisFrame() && Time.timeScale != 0 && !DialogueUI.isDialogueOpened)
+        if (current.Count > 0 && interactAction.WasPressedThisFrame() && Time.timeScale != 0 && !DialogueUI.isDialogueOpened)
         {
-            current.Interact();
+            Interactable nearest = current[0];
+            foreach (var item in current)
+            {
+                current.RemoveAll(i => i == null);
+                if (Vector2.Distance(transform.position, item.gameObject.transform.position) <= Vector2.Distance(transform.position, nearest.gameObject.transform.position))
+                {
+                    nearest = item;
+                }    
+            }
+            nearest.Interact();
         }
     }
 }

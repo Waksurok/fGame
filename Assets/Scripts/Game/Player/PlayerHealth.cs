@@ -10,7 +10,7 @@ public class PlayerHealth : MonoBehaviour
     public float Value01 => GameState.Instance.hp/max;
     void Awake()
     {
-        GameState.Instance.hp = Math.Clamp(startHp, 0f, max);;
+        Change(startHp);
     }
 
     public void Change(float amount)

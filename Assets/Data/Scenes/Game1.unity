@@ -385,7 +385,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c189d4cb456b4f14abead4db41f0940f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy1
-  battleState: 0
   enemyData: {fileID: 11400000, guid: 4e1e7ebdd411cdd4b89b97543fa13788, type: 2}
   mercyChangeKindness: 1
   killChangeKindness: -1
@@ -683,8 +682,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 29d9dc80674eb5b4f835bde2d667da85, type: 2}
   - {fileID: 11400000, guid: 7e0ab3d92b74f404f877f24b1c4b1dae, type: 2}
   - {fileID: 11400000, guid: c00ac821d91c8a84ba5eb4152d2c3795, type: 2}
+  - {fileID: 11400000, guid: fb657b350a818454e9ce2b832b05bd7c, type: 2}
   targetPoint1: {fileID: 161922395}
-  trainingDoll: {fileID: 0}
 --- !u!4 &120644436
 Transform:
   m_ObjectHideFlags: 0
@@ -34970,7 +34969,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c189d4cb456b4f14abead4db41f0940f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy1
-  battleState: 0
   enemyData: {fileID: 11400000, guid: 4033379037d87d644b2a96ca4b6308b7, type: 2}
   mercyChangeKindness: 1
   killChangeKindness: -1
@@ -36023,7 +36021,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1c949de1f17cb244a7de0f9ad0c0d0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrainingDoll
-  battleState: 0
   enemyData: {fileID: 11400000, guid: e1060f7e180d760459ebc1d78192e9de, type: 2}
   mercyChangeKindness: 0
   killChangeKindness: 0
