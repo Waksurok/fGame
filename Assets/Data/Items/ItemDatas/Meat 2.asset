@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 062f10526c5eb644598a212a561a9243, type: 3}
   m_Name: Meat 2
   m_EditorClassIdentifier: Assembly-CSharp::ObjectData
-  titleName: Apple
-  iconSprite: {fileID: -8182979043566885856, guid: 97ce9dde4f1190640b8acebae6909990, type: 3}
+  titleName: Meat
+  iconSprite: {fileID: -7105030065818065812, guid: 30ee829f412ffd942bfb7f225ce0c80c, type: 3}

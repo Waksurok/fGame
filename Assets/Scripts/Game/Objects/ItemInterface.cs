@@ -1,4 +1,8 @@
-public interface ItemInterface
+using System;
+using UnityEngine;
+
+public class ItemInterface : MonoBehaviour
 {
-    void OpenItem(ItemData[] item);
+    public Action<ItemOpened> OnInteractWithItem;
+    public virtual void OpenItem(ItemData[] item) {}
 }
