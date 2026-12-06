@@ -13,7 +13,7 @@ public class GameState : MonoBehaviour
     public Choice chosenState;
     public float reachDistance = 1.4f; 
     public float playerDamage = 111;
-    public string[] savedFlags;
+    public string[] savedFlags = new string[1];
     [SerializeField] public Dictionary<string, bool> gameFlags = new Dictionary<string, bool>()
     {
         {"test", false},
