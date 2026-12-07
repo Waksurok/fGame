@@ -14,6 +14,7 @@ public class GameState : MonoBehaviour
     public float reachDistance = 1.4f; 
     public float playerDamage = 111;
     public string[] savedFlags = new string[1];
+   [SerializeField] public Inventory inventory = new Inventory();
     [SerializeField] public Dictionary<string, bool> gameFlags = new Dictionary<string, bool>()
     {
         {"test", false},

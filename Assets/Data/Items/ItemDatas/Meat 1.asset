@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectData
   titleName: Meat
   iconSprite: {fileID: -8307573724846492685, guid: ffc30acf7e2ee8847a20b6bef63b88ce, type: 3}
+  amount: 3

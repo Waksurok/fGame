@@ -6,6 +6,7 @@ public class Consts : MonoBehaviour
     public static GameObject player;
     public static BattleManager battleManager;
     public static Vector2 zeroXzeroYPos;
+    public static ItemInterface itemUi;
 
     void Awake()
     {
@@ -13,5 +14,6 @@ public class Consts : MonoBehaviour
         player = GameObject.FindWithTag("Player");
         battleManager = GameObject.FindWithTag("GameManager").GetComponent<BattleManager>();
         zeroXzeroYPos = new Vector2(0, 0);
+        itemUi = GameObject.FindWithTag("MainCanva").GetComponent<ItemInterface>();
     }
 }

@@ -117,7 +117,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 353260537aca6fe43a79023adcb902dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chest
-  itemKeep: []
+  inventory:
+    items: []
 --- !u!61 &579969699163280005
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -176,7 +177,7 @@ Animator:
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: c95ea52932abd124e90bfcdb2e1ec826, type: 2}
   m_CullingMode: 0
-  m_UpdateMode: 0
+  m_UpdateMode: 2
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
