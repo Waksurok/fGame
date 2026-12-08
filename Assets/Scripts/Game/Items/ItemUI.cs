@@ -18,6 +18,7 @@ public class ItemUI : ItemInterface
     public override void OpenItem(Inventory own, Inventory other, string _windowTitleName)
     {
         if(state == ItemOpened.Opened) return;
+        if(MenuSettings.pause) return;
         currentOther = other;
         currentOwn = own;
         Time.timeScale = 0f;

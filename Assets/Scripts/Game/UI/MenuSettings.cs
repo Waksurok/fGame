@@ -6,6 +6,7 @@ public class MenuSettings : MonoBehaviour
 {
     [SerializeField] private string mainMenuScene;
     [SerializeField] private GameObject menuPage;
+    public static bool pause = false;
 
     private InputAction escButton;
 
@@ -24,8 +25,9 @@ public class MenuSettings : MonoBehaviour
     }
     void Update()
     {
-        if (escButton.WasPressedThisFrame() && PlayerMovement.canMove)
+        if (escButton.WasPressedThisFrame() && PlayerMovement.canMove && pause == false)
         {
+            pause = true;
             PlayerMovement.canMove = false;
             Time.timeScale = 0f;
             menuPage.SetActive(true);
@@ -34,6 +36,7 @@ public class MenuSettings : MonoBehaviour
 
     public void Resume()
     {
+        pause = false;
         menuPage.SetActive(false);
         Time.timeScale = 1f;
         PlayerMovement.canMove = true;
@@ -47,6 +50,7 @@ public class MenuSettings : MonoBehaviour
     {
         if (Application.CanStreamedLevelBeLoaded(mainMenuScene))
         {
+            pause = false;
             Time.timeScale = 1f;
             PlayerMovement.canMove = true;
             SceneManager.LoadScene(mainMenuScene);
