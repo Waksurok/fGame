@@ -19,7 +19,12 @@ public class Matte : Npc
                         {
                             return FindDialogueByName("DiedByTrainingDoll");
                         }
-                    else return FindDialogueByName(GameState.Instance.GetFlag(Flags.TrainingDollKilled) ? "TrainingDollDied": "TrainingDollMercied");
+                    if (GameState.Instance.GetFlag(Flags.TrainingDollKilled))
+                    {
+                        GameState.Instance.chosenState = Choice.No;
+                        return FindDialogueByName("TrainingDollDied");
+                    }
+                    if (!GameState.Instance.GetFlag(Flags.TrainingDollKilled)) return FindDialogueByName("TrainingDollMercied");
                 }
                 return FindDialogueByName("MatteTrainingArea");
             case MatteState.Waiting:
@@ -54,6 +59,8 @@ public class Matte : Npc
                     state = MatteState.ObjectTutorial;
                     StartFindingMattesThings();
                 }
+                break;
+            case MatteState.ObjectTutorial:
                 break;
         }
         GameState.Instance.SetFlag(Flags.DiedByTrainingDoll, false);
