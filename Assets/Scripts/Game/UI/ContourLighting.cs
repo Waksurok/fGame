@@ -27,7 +27,7 @@ public class ContourLighting : MonoBehaviour
 
         if (hovered != null) hovered.Unhighlight();
         hovered = found;
-        if (hovered != null) hovered.Highlight(highlightColor);
+        if (hovered != null && Time.timeScale != 0) hovered.Highlight(highlightColor);
     }
 
     private Interactable FindTarget()

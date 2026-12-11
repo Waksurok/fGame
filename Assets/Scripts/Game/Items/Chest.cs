@@ -3,6 +3,7 @@ using UnityEngine;
 public class Chest : Interactable
 {
     private Animator _animator;
+    public bool canInteract = true;
     private Animator animator
     {
         get
@@ -19,9 +20,12 @@ public class Chest : Interactable
 
     protected override void OnInteract()
     {
-        Consts.itemUi.OnInteractWithItem -= AnimatorControll;
-        Consts.itemUi.OnInteractWithItem += AnimatorControll;
-        Consts.itemUi.OpenItem(GameState.Instance.inventory, inventory, "Chest");
+        if (canInteract)
+        {
+            Consts.itemUi.OnInteractWithItem -= AnimatorControll;
+            Consts.itemUi.OnInteractWithItem += AnimatorControll;
+            Consts.itemUi.OpenItem(GameState.Instance.inventory, inventory, "Chest");
+        }
     }
     private void AnimatorControll(ItemOpened state)
     {

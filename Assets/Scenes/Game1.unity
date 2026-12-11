@@ -2056,6 +2056,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chest (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: canInteract
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: inventory.items.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: inventory.items.Array.data[0].key
+      value: 
+      objectReference: {fileID: 11400000, guid: 1714473fafddbac4ca00db97e3e7812f, type: 2}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: inventory.items.Array.data[0].value
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4214,6 +4234,17 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -20, y: -20}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &940409764 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+  m_PrefabInstance: {fileID: 1236134391}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 353260537aca6fe43a79023adcb902dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Chest
 --- !u!1 &950031670
 GameObject:
   m_ObjectHideFlags: 0
@@ -4559,6 +4590,26 @@ PrefabInstance:
     - target: {fileID: 7400184824669298883, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
       propertyPath: m_Name
       value: Chest (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: canInteract
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: inventory.items.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: inventory.items.Array.data[0].key
+      value: 
+      objectReference: {fileID: 11400000, guid: a4faad1806884c64798ecfd448427f83, type: 2}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: inventory.items.Array.data[0].value
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5489,6 +5540,26 @@ PrefabInstance:
     - target: {fileID: 7400184824669298883, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
       propertyPath: m_Name
       value: Chest (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: canInteract
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: inventory.items.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: inventory.items.Array.data[0].key
+      value: 
+      objectReference: {fileID: 11400000, guid: dc7b16aa07a1837499d83d0194dbc2b1, type: 2}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: inventory.items.Array.data[0].value
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6550,6 +6621,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chest (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: canInteract
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: inventory.items.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: inventory.items.Array.data[0].key
+      value: 
+      objectReference: {fileID: 11400000, guid: 4946f3cafe57a704e993c34721af5a36, type: 2}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: inventory.items.Array.data[0].value
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7337,6 +7428,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chest (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: canInteract
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: inventory.items.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: inventory.items.Array.data[0].key
+      value: 
+      objectReference: {fileID: 11400000, guid: 3ba2b0ca94a5df547b591cb37b7fd139, type: 2}
+    - target: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+      propertyPath: inventory.items.Array.data[0].value
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7694,6 +7805,19 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1a7280d419124f2448f470ee1401c282, type: 2}
   - {fileID: 11400000, guid: fb657b350a818454e9ce2b832b05bd7c, type: 2}
   - {fileID: 11400000, guid: 29d9dc80674eb5b4f835bde2d667da85, type: 2}
+  - {fileID: 11400000, guid: dfd535f60cbcd7f4c8e8a0d7cfb501a5, type: 2}
+  chests:
+  - {fileID: 1715414024}
+  - {fileID: 1877029557}
+  - {fileID: 2038171393}
+  - {fileID: 2059216638}
+  - {fileID: 940409764}
+  items:
+  - {fileID: 11400000, guid: 1714473fafddbac4ca00db97e3e7812f, type: 2}
+  - {fileID: 11400000, guid: a4faad1806884c64798ecfd448427f83, type: 2}
+  - {fileID: 11400000, guid: 3ba2b0ca94a5df547b591cb37b7fd139, type: 2}
+  - {fileID: 11400000, guid: 4946f3cafe57a704e993c34721af5a36, type: 2}
+  - {fileID: 11400000, guid: dc7b16aa07a1837499d83d0194dbc2b1, type: 2}
   targetPoint1: {fileID: 968494764}
   targetPoint2: {fileID: 2079822687}
 --- !u!70 &1605909899
@@ -7988,6 +8112,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1343486356}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1715414024 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+  m_PrefabInstance: {fileID: 502392647}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 353260537aca6fe43a79023adcb902dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Chest
 --- !u!1 &1735667374
 GameObject:
   m_ObjectHideFlags: 0
@@ -8484,6 +8619,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5512887568756068173, guid: a7d315e0f32dbe148ac173e9c81f5a0d, type: 3}
   m_PrefabInstance: {fileID: 1858436681}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1877029557 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+  m_PrefabInstance: {fileID: 1001739159}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 353260537aca6fe43a79023adcb902dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Chest
 --- !u!1 &1878976843
 GameObject:
   m_ObjectHideFlags: 0
@@ -9683,6 +9829,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2024675458}
   m_CullTransparentMesh: 1
+--- !u!114 &2038171393 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+  m_PrefabInstance: {fileID: 1562613358}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 353260537aca6fe43a79023adcb902dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Chest
 --- !u!1 &2052817880
 GameObject:
   m_ObjectHideFlags: 0
@@ -9949,6 +10106,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2058223816}
   m_CullTransparentMesh: 1
+--- !u!114 &2059216638 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8542251646707428087, guid: fedce9a20e36bf84bb8fb8189a667693, type: 3}
+  m_PrefabInstance: {fileID: 1429085942}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 353260537aca6fe43a79023adcb902dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Chest
 --- !u!1 &2069594596
 GameObject:
   m_ObjectHideFlags: 0

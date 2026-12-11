@@ -1,11 +1,16 @@
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Matte : Npc
 {
+    [SerializeField] private Chest[] chests = new Chest[5];
+    [SerializeField] private List<ItemData> items = new List<ItemData>();
     [SerializeField] private Transform targetPoint1;
     [SerializeField] private Transform targetPoint2;
-    private enum MatteState {FirstMeet, Waiting, TrainingTutorial, ObjectTutorial}
+    private enum MatteState {FirstMeet, Waiting, TrainingTutorial, HelpMatte, FindItems}
     private MatteState state = MatteState.FirstMeet;
+    
     protected override DialogueData GetDialogue()
     {
         switch (state)
@@ -29,8 +34,24 @@ public class Matte : Npc
                 return FindDialogueByName("MatteTrainingArea");
             case MatteState.Waiting:
                 return FindDialogueByName("MatteWaiting");
-            case MatteState.ObjectTutorial:
+            case MatteState.HelpMatte:
+                foreach (var item in chests)
+                {
+                    item.canInteract = true;
+                }
+                state = MatteState.FindItems;
                 return FindDialogueByName("FindMyThings");
+            case MatteState.FindItems:
+                for (int i = 0; i < items.Count; i++)
+                {
+                    if (GameState.Instance.inventory.TryRemove(items[i]))
+                    {
+                        items.Remove(items[i]);
+                    }
+                }
+                DialogueData dialogueData = FindDialogueByName("MatteThanking");
+                dialogueData.lines[0].text = $"Осталось еще {items.Count}. Спасибо, что помогаешь)";
+                return dialogueData;
         }
         return null;
     }
@@ -48,7 +69,7 @@ public class Matte : Npc
                 if (choice == Choice.Yes) StartTraining();
                 else if (choice == Choice.No) 
                 {
-                    state = MatteState.ObjectTutorial;
+                    state = MatteState.HelpMatte;
                     StartFindingMattesThings();
                 }
                 break;
@@ -56,11 +77,11 @@ public class Matte : Npc
                 if (choice == Choice.Yes){}
                 else if (choice == Choice.No)
                 {
-                    state = MatteState.ObjectTutorial;
+                    state = MatteState.HelpMatte;
                     StartFindingMattesThings();
                 }
                 break;
-            case MatteState.ObjectTutorial:
+            case MatteState.HelpMatte:
                 break;
         }
         GameState.Instance.SetFlag(Flags.DiedByTrainingDoll, false);
