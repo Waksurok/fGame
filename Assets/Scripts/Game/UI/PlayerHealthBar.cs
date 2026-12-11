@@ -8,12 +8,18 @@ public class PlayerHealthBar : MonoBehaviour
 
     void OnEnable()
     {
-        UpdateUI(playerHealth.Value01);
-        playerHealth.OnHealthChanged += UpdateUI;
+        if (playerHealth != null)
+        {
+            UpdateUI(playerHealth.Value01);
+            playerHealth.OnHealthChanged += UpdateUI;
+        }
     }
     void OnDisable()
     {
-        playerHealth.OnHealthChanged -= UpdateUI;
+        if (playerHealth != null)
+        {
+            playerHealth.OnHealthChanged -= UpdateUI;
+        }
     }
 
     public void UpdateUI(float value01)

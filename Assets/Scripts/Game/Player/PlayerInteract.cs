@@ -44,4 +44,8 @@ public class PlayerInteract : MonoBehaviour
             nearest.Interact();
         }
     }
+    public void RemoveHit(Interactable i)
+    {
+        current.Remove(i);
+    }
 }

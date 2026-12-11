@@ -9,13 +9,19 @@ public class MoodUI : MonoBehaviour
 
     private void OnEnable()
     {
-        UpdateUI(moodSystem.Value01);
-        moodSystem.OnMoodChanged += UpdateUI; 
+        if (moodSystem != null)
+        {
+            UpdateUI(moodSystem.Value01);
+            moodSystem.OnMoodChanged += UpdateUI; 
+        }
     }
 
     private void OnDisable()
     {
-        moodSystem.OnMoodChanged -= UpdateUI; 
+        if (moodSystem != null)
+        {
+            moodSystem.OnMoodChanged -= UpdateUI; 
+        }
     }
 
     private void UpdateUI(float value01)

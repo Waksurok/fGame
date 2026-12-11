@@ -13,17 +13,23 @@ public class BattleUI : MonoBehaviour
 
     void OnEnable()
     {
-        battleManager.OnEnemyAtacked += UpdateEnemyHpBar;
-        battleManager.OnOpen += OnBattleOpen;
-        battleManager.OnFinish += OnBattleFinish;
-        battleManager.CanMercy += CanMercy;
+        if (battleManager != null)
+        {
+            battleManager.OnEnemyAtacked += UpdateEnemyHpBar;
+            battleManager.OnOpen += OnBattleOpen;
+            battleManager.OnFinish += OnBattleFinish;
+            battleManager.CanMercy += CanMercy;
+        }
     }
     void OnDisable()
     {
-        battleManager.OnEnemyAtacked -= UpdateEnemyHpBar;
-        battleManager.OnOpen -= OnBattleOpen;
-        battleManager.OnFinish -= OnBattleFinish;
-        battleManager.CanMercy -= CanMercy;
+        if (battleManager != null)
+        {
+            battleManager.OnEnemyAtacked -= UpdateEnemyHpBar;
+            battleManager.OnOpen -= OnBattleOpen;
+            battleManager.OnFinish -= OnBattleFinish;
+            battleManager.CanMercy -= CanMercy;
+        }
     }
 
     public void CanMercy()

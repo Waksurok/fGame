@@ -16,15 +16,7 @@ public class CameraSettings : MonoBehaviour
 
     void Start()
     {
-        GameObject find = GameObject.FindWithTag("Player");
-        if (find == null)
-        {
-            Debug.LogWarning("CameraSettings: GameObject with Tag 'Player' isn't found");
-        }
-        else
-        {
-            player = find;
-        }
+        player = GameObject.FindWithTag("Player");
         cam = gameObject.GetComponent<Camera>();
     }
 

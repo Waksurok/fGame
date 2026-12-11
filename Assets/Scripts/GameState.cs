@@ -11,7 +11,7 @@ public class GameState : MonoBehaviour
     public string playerName = "UnknownPlayer";
     public int kindness;
     public Choice chosenState;
-    public float reachDistance = 1.4f; 
+    public float reachDistance = 1.6f; 
     public float playerDamage = 111;
     public string[] savedFlags = new string[1];
    [SerializeField] public Inventory inventory = new Inventory();

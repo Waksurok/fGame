@@ -9,6 +9,7 @@ public class TrainingDoll : Enemy1
         {
             case BattleResult.Win:   
                 GameState.Instance.SetFlag("TrainingDollKilled", true);
+                Consts.player.GetComponent<PlayerInteract>().RemoveHit(gameObject.GetComponent<Interactable>());
                 gameObject.SetActive(false);
                 Debug.Log("Enemy died");
                 break;
