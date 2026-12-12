@@ -42,12 +42,17 @@ public class Matte : Npc
                 state = MatteState.FindItems;
                 return FindDialogueByName("FindMyThings");
             case MatteState.FindItems:
+                List<ItemData> _items = new List<ItemData>();
                 for (int i = 0; i < items.Count; i++)
                 {
                     if (GameState.Instance.inventory.TryRemove(items[i]))
                     {
-                        items.Remove(items[i]);
+                        _items.Add(items[i]);
                     }
+                }
+                foreach (var item in _items)
+                {
+                    items.Remove(item);
                 }
                 DialogueData dialogueData = FindDialogueByName("MatteThanking");
                 dialogueData.lines[0].text = $"Осталось еще {items.Count}. Спасибо, что помогаешь)";
