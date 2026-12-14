@@ -8,6 +8,7 @@ public class Matte : Npc
     [SerializeField] private List<ItemData> items = new List<ItemData>();
     [SerializeField] private Transform targetPoint1;
     [SerializeField] private Transform targetPoint2;
+    [SerializeField] private GameObject temporaryBarrier;
     private enum MatteState {FirstMeet, Waiting, TrainingTutorial, HelpMatte, FindItems}
     private MatteState state = MatteState.FirstMeet;
     
@@ -56,6 +57,10 @@ public class Matte : Npc
                 }
                 DialogueData dialogueData = FindDialogueByName("MatteThanking");
                 dialogueData.lines[0].text = $"Осталось еще {items.Count}. Спасибо, что помогаешь)";
+                if (items.Count <= 1)
+                {
+                    temporaryBarrier.SetActive(false);
+                }
                 return dialogueData;
         }
         return null;
