@@ -20,6 +20,7 @@ public class AlfredTrigger : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             dialogue.Open(dialogueData, null);
+            GameState.Instance.gameFlags["AlfredHide"] = false;
             Destroy(gameObject);
         }
 

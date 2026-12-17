@@ -20,7 +20,9 @@ public class GameState : MonoBehaviour
         {"test", false},
         {"TrainingDollKilled", false},
         {"BattleWithTrainingDoll", false},
-        {"DiedByTrainingDoll", false}
+        {"DiedByTrainingDoll", false},
+        {"AlfredHide", true},
+        {"AlfredDestroyPlayer", false}
     };
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
